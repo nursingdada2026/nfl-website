@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nursing First Live (NFL) — AIIMS NORCET & RRB Free CBT Mock Tests</title>
+  <meta name="description" content="Practice free 20-question AIIMS NORCET 12, RRB, PGIMER & CHO Nursing Officer CBT mock tests with +1.00 / -0.33 negative marking and download the official Nursing First Live (NFL) Android App." />
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & RESET (100% PURE EMBEDDED CSS)
+    ========================================================== */
+    :root {
+      --navy-deep: #071326;
+      --navy-mid: #0d1f3c;
+      --navy-card: #12294d;
+      --navy-border: rgba(255, 255, 255, 0.12);
+      --cyan: #00c6ff;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --green-dark: #059669;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+      --bg-light: #f3f6fb;
+      --surface: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --text-light: #e2e8f0;
+      --border-light: #e2e8f0;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 30px rgba(7, 19, 38, 0.12);
+      --shadow-glow: 0 8px 24px rgba(0, 198, 255, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================
+       2. STICKY TOP HEADER (NO VIEW TOGGLE, NO EXTRA DOWNLOAD)
+    ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--navy-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-btn:active {
+      transform: scale(0.94);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nfl-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(0, 198, 255, 0.22);
+    }
+
+    .nfl-logo-wrap img,
+    .nfl-logo-wrap svg {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      color: var(--cyan);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .desktop-nav a {
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--cyan);
+    }
+
+    /* =========================================================
+       3. SLIDE-OUT DRAWER MENU (3-LINE SIDEBAR)
+    ========================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.7);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 285px;
+      max-width: 84vw;
+      background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-deep) 100%);
+      border-right: 1px solid var(--navy-border);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--navy-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .drawer-nav {
+      flex: 1;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #f1f5f9;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      width: 100%;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-link:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--cyan);
+    }
+
+    .drawer-footer {
+      padding: 18px 16px 24px;
+      border-top: 1px solid var(--navy-border);
+      background: rgba(4, 12, 28, 0.45);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .social-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-circle:hover {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .social-circle:active {
+      transform: scale(0.95);
+    }
+
+    .social-yt {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+    }
+    .social-yt:hover {
+      border-color: #fca5a5;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+    }
+
+    .social-tg {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+    }
+    .social-tg:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+
+    .social-ig {
+      background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+    }
+    .social-ig:hover {
+      border-color: #f9a8d4;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
+    }
+
+    .social-circle-sm {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* =========================================================
+       4. HERO SECTION & 3-SLIDE BANNER CAROUSEL
+    ========================================================== */
+    .hero-section {
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 65%, var(--navy-deep) 100%);
+      color: #ffffff;
+      padding: 20px 0 36px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(0, 198, 255, 0.24);
+      background: var(--navy-card);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      touch-action: pan-y;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      padding: 26px 20px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-1 {
+      background: linear-gradient(135deg, #0b1f3a 0%, #13315c 55%, #0a4275 100%);
+    }
+
+    .slide-2 {
+      background: linear-gradient(135deg, #09172e 0%, #152f59 55%, #1e40af 100%);
+    }
+
+    .slide-3 {
+      background: linear-gradient(135deg, #0b1f3a 0%, #113458 55%, #0e4f6b 100%);
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: rgba(0, 198, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 198, 255, 0.34);
+    }
+
+    .slide-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      max-width: 700px;
+    }
+
+    .slide-title span {
+      color: var(--cyan);
+    }
+
+    .slide-desc {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 640px;
+      line-height: 1.55;
+    }
+
+    .slide-desc strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dot-btn {
+      height: 8px;
+      width: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .dot-btn.active {
+      width: 26px;
+      background: var(--cyan);
+    }
+
+    /* Hero Action Buttons */
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--blue) 0%, #06b6d4 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--navy-deep);
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-download:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    /* Expandable Install Guide */
+    .install-tip-wrap {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .install-tip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .install-tip-toggle:hover {
+      color: var(--cyan);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .install-tip-box {
+      display: none;
+      margin: 10px auto 0;
+      max-width: 560px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .install-tip-box.open {
+      display: block;
+    }
+
+    .install-tip-box ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .install-tip-box code {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    /* 4 Compact Hero Stat Cards */
+    .stats-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .stat-cyan { color: var(--cyan); }
+    .stat-gold { color: var(--gold); }
+    .stat-white { color: #ffffff; }
+    .stat-green { color: #34d399; }
+
+    .stat-label {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       5. DEMO CBT TEST SECTION (START -> EXAM -> RESULTS)
+    ========================================================== */
+    .section-pad {
+      padding: 42px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.3px;
+    }
+
+    .section-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cbt-shell {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* --- Step 1: Start / Instructions Screen --- */
+    .cbt-start-screen {
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .start-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .start-title {
+      margin-top: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .start-pills {
+      margin: 20px auto 22px;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .start-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 10px;
+    }
+
+    .start-pill-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .start-pill-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .start-instructions {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .start-instructions h4 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+
+    .start-instructions ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-start-test {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 34px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--blue) 0%, #06b6d4 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-start-test:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-start-test:active {
+      transform: scale(0.98);
+    }
+
+    /* --- Step 2: Active CBT Interface --- */
+    .cbt-exam-wrapper {
+      display: none;
+    }
+
+    .cbt-exam-wrapper.active {
+      display: block;
+    }
+
+    .cbt-topbar {
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-topbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cbt-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(0, 198, 255, 0.16);
+      border: 1px solid rgba(0, 198, 255, 0.35);
+      color: var(--cyan);
+      font-size: 13.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-timer.danger {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+
+    .cbt-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .cbt-question-area {
+      padding: 20px 18px;
+    }
+
+    .cbt-q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-q-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      background: rgba(37, 99, 235, 0.1);
+      padding: 4px 11px;
+      border-radius: 8px;
+    }
+
+    .cbt-q-subject {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 4px 11px;
+      border-radius: 8px;
+    }
+
+    .cbt-q-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .cbt-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--blue);
+      background: #eff6ff;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .cbt-controls {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cbt-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-cbt {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-cbt:active {
+      transform: scale(0.97);
+    }
+
+    .btn-cbt-outline {
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      background: #ffffff;
+    }
+
+    .btn-cbt-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-cbt-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-cbt-review {
+      border: 1.5px solid #c4b5fd;
+      background: #f5f3ff;
+      color: #6d28d9;
+    }
+
+    .btn-cbt-review:hover {
+      background: #ede9fe;
+    }
+
+    .btn-cbt-review.marked {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-cbt-next {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-cbt-next:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-cbt-submit {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-cbt-submit:hover {
+      background: var(--green-dark);
+    }
+
+    /* Question Palette Sidebar */
+    .cbt-palette-panel {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .palette-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .palette-btn {
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .palette-btn.answered {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .palette-btn.review {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .palette-btn.current {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .marking-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* --- Step 3: Result & Review Screen --- */
+    .scorecard-wrap {
+      display: none;
+    }
+
+    .scorecard-wrap.active {
+      display: block;
+    }
+
+    .scorecard-banner {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .score-stats-row {
+      margin: 18px auto 0;
+      max-width: 580px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .score-stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .score-stat-num {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .score-stat-lbl {
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .rationale-section {
+      padding: 22px 18px;
+      background: #f8fafc;
+    }
+
+    .review-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .rationale-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #ffffff;
+    }
+
+    .rationale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rationale-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .rationale-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .status-correct { background: #dcfce7; color: #166534; }
+    .status-wrong { background: #fee2e2; color: #991b1b; }
+    .status-skipped { background: #f1f5f9; color: #475569; }
+
+    .rationale-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .rationale-ans {
+      font-size: 13px;
+      color: #166534;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .rationale-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .rationale-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .rationale-points {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* =========================================================
+       6. COMPACT 3-CARD FEATURES SECTION
+    ========================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .feature-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       7. MINIMAL ROYAL NAVY FOOTER
+    ========================================================== */
+    .site-footer {
+      background: var(--navy-deep);
+      color: #cbd5e1;
+      border-top: 1px solid var(--navy-border);
+      padding: 30px 0 34px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .footer-brand {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .footer-privacy-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-disclaimer {
+      font-size: 12px;
+      color: #94a3b8;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       8. MODALS (PRIVACY POLICY & SUBMIT CONFIRMATION)
+    ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(2, 8, 20, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 500px;
+      max-height: 84vh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-body h4 {
+      color: var(--navy-deep);
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+
+    .submit-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .submit-summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .submit-summary-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .submit-summary-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* =========================================================
+       9. AUTOMATIC RESPONSIVE BREAKPOINTS (MOBILE -> LAPTOP)
+    ========================================================== */
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .btn-primary,
+      .btn-download {
+        min-width: 230px;
+      }
+
+      .carousel-slide {
+        padding: 38px 36px 42px;
+      }
+
+      .slide-title {
+        font-size: 32px;
+      }
+
+      .slide-desc {
+        font-size: 15.5px;
+      }
+
+      .start-pills,
+      .score-stats-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .cbt-body-grid {
+        grid-template-columns: 1fr 290px;
+      }
+
+      .cbt-palette-panel {
+        border-top: none;
+        border-left: 1px solid var(--border-light);
+      }
+
+      .section-title {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STICKY TOP HEADER
+  ========================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button id="openDrawerBtn" class="menu-btn" type="button" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#home" class="brand-link">
+          <!-- Crisp NFL Logo with exact inline SVG fallback -->
+          <div class="nfl-logo-wrap">
+            <img src="logo.png" alt="NFL Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg style="display:none;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NFL Logo">
+              <defs>
+                <radialGradient id="nflBgH" cx="45%" cy="35%" r="72%">
+                  <stop offset="0%" stop-color="#153263"/>
+                  <stop offset="100%" stop-color="#050c1a"/>
+                </radialGradient>
+                <linearGradient id="nflGradH" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1d63ff"/>
+                  <stop offset="52%" stop-color="#00b4ff"/>
+                  <stop offset="100%" stop-color="#00e5ff"/>
+                </linearGradient>
+                <linearGradient id="nflSheenH" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd56b"/>
+                  <stop offset="50%" stop-color="#60efff"/>
+                  <stop offset="100%" stop-color="#ffd56b"/>
+                </linearGradient>
+                <filter id="nflShadowH" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.7"/>
+                </filter>
+              </defs>
+              <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#nflBgH)" stroke="#35558a" stroke-width="2.6"/>
+              <!-- Bold crisp N, F, L letters -->
+              <g filter="url(#nflShadowH)">
+                <text x="50" y="65" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="37" font-weight="900" letter-spacing="1.5" fill="url(#nflGradH)" stroke="url(#nflSheenH)" stroke-width="1.1">NFL</text>
+              </g>
+              <!-- Clean ECG pulse bridging N to F -->
+              <polyline points="35,51 41,51 43.5,43 46.5,58 49.5,47 52,51 58,51" fill="none" stroke="#071326" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="35,51 41,51 43.5,43 46.5,58 49.5,47 52,51 58,51" fill="none" stroke="#4ce8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Nursing First Live</span>
+            <span class="brand-sub">NORCET • RRB • PGIMER</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Inline Nav (hidden on mobile) -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#demo-test">Demo Test</a>
+        <a href="#features">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3-LINE SLIDE-OUT DRAWER MENU
+  ========================================================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <aside id="drawerPanel" class="drawer-panel" aria-label="Navigation Drawer">
+    <div class="drawer-header">
+      <div class="brand-link">
+        <div class="nfl-logo-wrap">
+          <img src="logo.png" alt="NFL Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NFL Logo">
+            <defs>
+              <radialGradient id="nflBgD" cx="45%" cy="35%" r="72%">
+                <stop offset="0%" stop-color="#153263"/>
+                <stop offset="100%" stop-color="#050c1a"/>
+              </radialGradient>
+              <linearGradient id="nflGradD" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d63ff"/>
+                <stop offset="52%" stop-color="#00b4ff"/>
+                <stop offset="100%" stop-color="#00e5ff"/>
+              </linearGradient>
+              <linearGradient id="nflSheenD" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd56b"/>
+                <stop offset="50%" stop-color="#60efff"/>
+                <stop offset="100%" stop-color="#ffd56b"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#nflBgD)" stroke="#35558a" stroke-width="2.6"/>
+            <text x="50" y="65" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="37" font-weight="900" letter-spacing="1.5" fill="url(#nflGradD)" stroke="url(#nflSheenD)" stroke-width="1.1">NFL</text>
+            <polyline points="35,51 41,51 43.5,43 46.5,58 49.5,47 52,51 58,51" fill="none" stroke="#071326" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="35,51 41,51 43.5,43 46.5,58 49.5,47 52,51 58,51" fill="none" stroke="#4ce8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Nursing First Live</span>
+          <span class="brand-sub">NORCET • RRB • PGIMER</span>
+        </div>
+      </div>
+      <button id="closeDrawerBtn" class="drawer-close-btn" type="button" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#home" class="drawer-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        Home
+      </a>
+      <a href="#demo-test" class="drawer-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        Free Demo Test
+      </a>
+      <a href="#features" class="drawer-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        App Features
+      </a>
+      <button id="drawerPrivacyBtn" type="button" class="drawer-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        Privacy Policy
+      </button>
+    </nav>
+
+    <!-- Bottom of Drawer: ONLY 3 Circular Icon-Only Social Buttons -->
+    <div class="drawer-footer">
+      <div class="social-row">
+        <a data-config-href="youtubeUrl" target="_blank" rel="noopener" class="social-circle social-yt" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+        </a>
+        <a data-config-href="telegramUrl" target="_blank" rel="noopener" class="social-circle social-tg" aria-label="Telegram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm5.6 8.2-1.9 9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.1.1-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1L8.5 13.6 5.7 12.7c-.6-.2-.6-.6.1-.9l11-4.2c.5-.2 1 .1.8.6z"/>
+          </svg>
+        </a>
+        <a data-config-href="instagramUrl" target="_blank" rel="noopener" class="social-circle social-ig" aria-label="Instagram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN CONTENT
+  ========================================================== -->
+  <main id="home">
+
+    <!-- HERO SECTION + 3-SLIDE CAROUSEL -->
+    <section class="hero-section">
+      <div class="container">
+
+        <div class="carousel-wrapper">
+          <div id="carouselTrack" class="carousel-track">
+            <!-- Slide 1 -->
+            <div class="carousel-slide slide-1">
+              <div class="slide-badge">
+                <span class="slide-badge-dot"></span>
+                AIIMS NORCET 12 &amp; RRB PATTERN
+              </div>
+              <h1 class="slide-title">
+                AIIMS NORCET 12 &amp; <span>RRB Nursing Officer</span> Free CBT Mock Tests
+              </h1>
+              <p class="slide-desc">
+                Practice real exam-level CBT tests with <strong>+1.00 / -0.33 Negative Marking</strong>, live timer, and instant score analysis.
+              </p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide slide-2">
+              <div class="slide-badge">
+                <span class="slide-badge-dot"></span>
+                9-SUBJECT HIGH-YIELD STUDY
+              </div>
+              <h2 class="slide-title">
+                Complete <span>9-Subject Q-Bank</span> &amp; Clinical Revision Notes
+              </h2>
+              <p class="slide-desc">
+                Master Pharmacology, MSN, OBG, CHN, Pediatrics &amp; Mental Health with point-wise golden rationales.
+              </p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide slide-3">
+              <div class="slide-badge">
+                <span class="slide-badge-dot"></span>
+                DAILY RECRUITMENT UPDATES
+              </div>
+              <h2 class="slide-title">
+                Latest <span>Nursing Vacancy</span> &amp; Exam Alerts
+              </h2>
+              <p class="slide-desc">
+                Never miss AIIMS NORCET, RRB, ESIC, PGIMER, DSSSB &amp; State CHO notifications, admit cards, and results.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Dots -->
+        <div class="carousel-dots" role="tablist" aria-label="Banner slides">
+          <button type="button" class="dot-btn active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="dot-btn" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="dot-btn" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+
+        <!-- Primary & ONLY Download Button on the entire website -->
+        <div class="hero-actions">
+          <a href="#demo-test" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>
+            </svg>
+            Try Free Demo Test
+          </a>
+
+          <a data-config-href="apkUrl" download="Nursing-First-Live.apk" class="btn-download">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Android APK
+          </a>
+        </div>
+
+        <!-- Compact Expandable APK Install Guide -->
+        <div class="install-tip-wrap">
+          <button id="installTipToggle" type="button" class="install-tip-toggle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            How to install APK?
+          </button>
+          <div id="installTipBox" class="install-tip-box">
+            <ol>
+              <li>Tap <strong>Download Android APK</strong> above to save <code>Nursing-First-Live.apk</code>.</li>
+              <li>Open the file and enable <em>Allow from this source</em> if Android asks.</li>
+              <li>Tap <strong>Install</strong> and launch the NFL App for full mock tests &amp; notes.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 4 Compact Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value stat-cyan">Free CBT Tests</div>
+            <div class="stat-label">Real Exam Interface</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value stat-gold">+1.00 / -0.33</div>
+            <div class="stat-label">Exact NORCET Marking</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value stat-white">9 Subjects</div>
+            <div class="stat-label">High-Yield Q-Bank</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value stat-green">No Login Needed</div>
+            <div class="stat-label">Instant Demo Access</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEMO CBT TEST SECTION (START SCREEN -> 20-Q EXAM -> REVIEW)
+    ========================================================== -->
+    <section id="demo-test" class="section-pad">
+      <div class="container">
+        <div class="cbt-shell">
+
+          <!-- STEP 1: START / INSTRUCTIONS SCREEN -->
+          <div id="cbtStartScreen" class="cbt-start-screen">
+            <span class="start-badge">NO LOGIN REQUIRED • FREE DEMO CBT</span>
+            <h2 class="start-title">AIIMS NORCET &amp; RRB Mini Mock Test</h2>
+
+            <div class="start-pills">
+              <div class="start-pill">
+                <div class="start-pill-val">20 Questions</div>
+                <div class="start-pill-lbl">High-Yield MCQs</div>
+              </div>
+              <div class="start-pill">
+                <div class="start-pill-val">20 Minutes</div>
+                <div class="start-pill-lbl">Live CBT Timer</div>
+              </div>
+              <div class="start-pill">
+                <div class="start-pill-val" style="color:#059669;">+1.00 Mark</div>
+                <div class="start-pill-lbl">Correct Answer</div>
+              </div>
+              <div class="start-pill">
+                <div class="start-pill-val" style="color:#dc2626;">-0.33 Mark</div>
+                <div class="start-pill-lbl">Wrong Answer</div>
+              </div>
+            </div>
+
+            <div class="start-instructions">
+              <h4>CBT Exam Instructions</h4>
+              <ul>
+                <li>The <strong>20:00 minute</strong> countdown timer starts immediately when you click <strong>Start Demo Test</strong>.</li>
+                <li>Negative marking of <strong>1/3rd (-0.33)</strong> applies to every wrong answer. Unattempted questions carry <strong>0 marks</strong>.</li>
+                <li>You can jump to any question (1–20) using the Question Palette or mark questions for review.</li>
+                <li>Instant Scorecard and point-wise <strong>Clinical Rationales</strong> for all 20 questions are shown right after submission.</li>
+              </ul>
+            </div>
+
+            <button id="btnStartTest" type="button" class="btn-start-test">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Start Demo Test
+            </button>
+          </div>
+
+          <!-- STEP 2: ACTIVE 20-QUESTION CBT INTERFACE -->
+          <div id="cbtExamWrapper" class="cbt-exam-wrapper">
+            <div class="cbt-topbar">
+              <div class="cbt-topbar-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                NFL 20-Question CBT Mock
+              </div>
+              <div id="cbtTimer" class="cbt-timer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="cbtTimerText">20:00</span>
+              </div>
+            </div>
+
+            <div class="cbt-body-grid">
+              <div class="cbt-question-area">
+                <div class="cbt-q-meta">
+                  <span id="cbtQNum" class="cbt-q-num">Question 1 of 20</span>
+                  <span id="cbtQSubject" class="cbt-q-subject">Pharmacology</span>
+                </div>
+
+                <p id="cbtQText" class="cbt-q-text"></p>
+                <div id="cbtOptions" class="cbt-options"></div>
+
+                <div class="cbt-controls">
+                  <div class="cbt-controls-group">
+                    <button id="btnPrev" type="button" class="btn-cbt btn-cbt-outline">Previous</button>
+                    <button id="btnClear" type="button" class="btn-cbt btn-cbt-outline">Clear</button>
+                    <button id="btnReview" type="button" class="btn-cbt btn-cbt-review">Mark for Review</button>
+                  </div>
+                  <div class="cbt-controls-group">
+                    <button id="btnNext" type="button" class="btn-cbt btn-cbt-next">Save &amp; Next</button>
+                    <button id="btnSubmit" type="button" class="btn-cbt btn-cbt-submit">Submit Test</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question Palette (1 to 20) -->
+              <div class="cbt-palette-panel">
+                <div>
+                  <div class="palette-title">Question Palette (1 – 20)</div>
+                  <div id="cbtPalette" class="palette-grid"></div>
+                  <div class="palette-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Answered</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span> Review</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#ffffff;border:1.5px solid #cbd5e1;"></span> Unvisited</span>
+                  </div>
+                </div>
+                <div class="marking-note">
+                  <strong>NORCET Marking:</strong><br />
+                  Correct: <strong>+1.00</strong> &nbsp;|&nbsp; Wrong: <strong>-0.33</strong> &nbsp;|&nbsp; Skipped: <strong>0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: DETAILED RESULT & REVIEW SCREEN -->
+          <div id="cbtResultView" class="scorecard-wrap">
+            <div class="scorecard-banner">
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;">
+                NFL Demo CBT Scorecard
+              </div>
+              <div id="resTotalScore" class="score-big">0.00 / 20.00</div>
+              <div class="score-stats-row">
+                <div class="score-stat-box">
+                  <div id="resCorrect" class="score-stat-num" style="color:#34d399;">0</div>
+                  <div class="score-stat-lbl">Correct</div>
+                </div>
+                <div class="score-stat-box">
+                  <div id="resWrong" class="score-stat-num" style="color:#f87171;">0</div>
+                  <div class="score-stat-lbl">Wrong</div>
+                </div>
+                <div class="score-stat-box">
+                  <div id="resSkipped" class="score-stat-num" style="color:#cbd5e1;">0</div>
+                  <div class="score-stat-lbl">Skipped</div>
+                </div>
+                <div class="score-stat-box">
+                  <div id="resAccuracy" class="score-stat-num" style="color:#fbbf24;">0%</div>
+                  <div class="score-stat-lbl">Accuracy</div>
+                </div>
+              </div>
+              <div style="margin-top:18px;">
+                <button id="btnRetake" type="button" class="btn-primary" style="padding:12px 24px;font-size:14.5px;">
+                  Retake Demo Test
+                </button>
+              </div>
+            </div>
+
+            <div class="rationale-section">
+              <div class="review-header-row">
+                <h3 class="rationale-heading">Answer Key &amp; Clinical Rationales</h3>
+                <div id="reviewFilterTabs" class="filter-tabs">
+                  <button type="button" class="filter-tab active" data-filter="all">All (20)</button>
+                  <button type="button" class="filter-tab" data-filter="correct">Correct</button>
+                  <button type="button" class="filter-tab" data-filter="wrong">Wrong</button>
+                  <button type="button" class="filter-tab" data-filter="skipped">Skipped</button>
+                </div>
+              </div>
+              <div id="resRationaleList" class="rationale-list"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COMPACT 3-CARD FEATURES SECTION (NO EXTRA DOWNLOAD BTN)
+    ========================================================== -->
+    <section id="features" class="section-pad" style="padding-top: 6px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-pill">Why Nursing First Live?</span>
+          <h2 class="section-title">Everything You Need to Crack NORCET</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Real CBT Interface</h3>
+            <p class="feature-desc">Full-length AIIMS NORCET &amp; RRB CBT mock tests with live countdown timer, question palette, and exact -1/3 negative marking.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">9-Subject Golden Notes</h3>
+            <p class="feature-desc">High-yield MCQs and point-wise clinical revision notes across Pharmacology, MSN, OBG, CHN, Pediatrics, and Mental Health.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Instant Vacancy Alerts</h3>
+            <p class="feature-desc">Verified updates on AIIMS NORCET, RRB, ESIC, PGIMER, DSSSB &amp; State CHO recruitments, admit cards, and results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MINIMAL ROYAL NAVY FOOTER
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">© <span id="footerYear">2026</span> Nursing First Live (NFL). All rights reserved.</div>
+
+      <div class="social-row">
+        <a data-config-href="youtubeUrl" target="_blank" rel="noopener" class="social-circle social-circle-sm social-yt" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+        </a>
+        <a data-config-href="telegramUrl" target="_blank" rel="noopener" class="social-circle social-circle-sm social-tg" aria-label="Telegram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm5.6 8.2-1.9 9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.1.1-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1L8.5 13.6 5.7 12.7c-.6-.2-.6-.6.1-.9l11-4.2c.5-.2 1 .1.8.6z"/>
+          </svg>
+        </a>
+        <a data-config-href="instagramUrl" target="_blank" rel="noopener" class="social-circle social-circle-sm social-ig" aria-label="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/>
+          </svg>
+        </a>
+      </div>
+
+      <button id="footerPrivacyBtn" type="button" class="footer-privacy-btn">Privacy Policy</button>
+      <p class="footer-disclaimer">
+        Disclaimer: Nursing First Live (NFL) is an independent educational platform for nursing exam preparation and is not affiliated with AIIMS, RRB, PGIMER, NHM, or any government body.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SUBMIT CONFIRMATION MODAL
+  ========================================================== -->
+  <div id="submitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="submitModalTitle" style="font-size:16px;font-weight:800;">Submit Demo Test?</h3>
+        <button id="closeSubmitModalBtn" type="button" class="drawer-close-btn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Please review your attempt summary before final submission:</p>
+        <div class="submit-summary-grid">
+          <div class="submit-summary-box">
+            <div id="sumAttempted" class="submit-summary-num" style="color:#059669;">0</div>
+            <div class="submit-summary-lbl">Attempted</div>
+          </div>
+          <div class="submit-summary-box">
+            <div id="sumUnattempted" class="submit-summary-num" style="color:#64748b;">20</div>
+            <div class="submit-summary-lbl">Unattempted</div>
+          </div>
+          <div class="submit-summary-box">
+            <div id="sumMarked" class="submit-summary-num" style="color:#7c3aed;">0</div>
+            <div class="submit-summary-lbl">Marked Review</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelSubmitBtn" type="button" class="btn-cbt btn-cbt-outline">Back to Test</button>
+          <button id="confirmSubmitBtn" type="button" class="btn-cbt btn-cbt-submit">Confirm Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRIVACY POLICY MODAL
+  ========================================================== -->
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="privacyTitle" style="font-size:16px;font-weight:800;">Privacy Policy — Nursing First Live</h3>
+        <button id="closePrivacyBtn" type="button" class="drawer-close-btn" aria-label="Close Privacy Policy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <h4>1. Zero Login Demo Website</h4>
+          <p>This official website does not require signup or collect your personal phone number, contacts, or files. Your 20-question demo CBT test runs locally in your browser.</p>
+        </div>
+        <div>
+          <h4>2. Official Android APK</h4>
+          <p>The Nursing First Live (NFL) Android APK is hosted directly on our official GitHub Release repository and is built strictly for nursing exam preparation.</p>
+        </div>
+        <div>
+          <h4>3. Official Social Channels</h4>
+          <p>Links to our YouTube, Telegram, and Instagram channels open their respective platforms governed by their own privacy policies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT
+  ========================================================== -->
+  <script>
+    /* ===========================================================
+       1. CENTRAL CONFIGURATION
+    =========================================================== */
+    const NFL_CONFIG = {
+      apkUrl: "https://github.com/nursingdada2026/NFL-Android-App/releases/download/v1.0.0/Nursing-First-Live.apk",
+      youtubeUrl: "https://www.youtube.com/@Nursing_First_Live",
+      telegramUrl: "https://t.me/NFL_NursingOfficer",
+      instagramUrl: "https://www.instagram.com/nursing_first_live?fqnt=eXBudjZrdnllZ204"
+    };
+
+    function initConfigLinks() {
+      document.querySelectorAll("[data-config-href]").forEach((el) => {
+        const key = el.getAttribute("data-config-href");
+        if (NFL_CONFIG[key]) {
+          el.setAttribute("href", NFL_CONFIG[key]);
+        }
+      });
+    }
+
+    /* ===========================================================
+       2. DRAWER MENU, INSTALL TIP & PRIVACY MODAL
+    =========================================================== */
+    function initUIControls() {
+      const openBtn = document.getElementById("openDrawerBtn");
+      const closeBtn = document.getElementById("closeDrawerBtn");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const panel = document.getElementById("drawerPanel");
+
+      function openDrawer() {
+        panel.classList.add("open");
+        backdrop.classList.add("open");
+      }
+
+      function closeDrawer() {
+        panel.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      panel.querySelectorAll("a.drawer-link").forEach((link) => {
+        link.addEventListener("click", closeDrawer);
+      });
+
+      // Install APK tip toggle
+      const tipToggle = document.getElementById("installTipToggle");
+      const tipBox = document.getElementById("installTipBox");
+      tipToggle.addEventListener("click", () => {
+        tipBox.classList.toggle("open");
+      });
+
+      // Privacy Policy Modal
+      const modal = document.getElementById("privacyModal");
+      const openPrivacy = () => {
+        closeDrawer();
+        modal.classList.add("open");
+      };
+      const closePrivacy = () => modal.classList.remove("open");
+
+      document.getElementById("drawerPrivacyBtn").addEventListener("click", openPrivacy);
+      document.getElementById("footerPrivacyBtn").addEventListener("click", openPrivacy);
+      document.getElementById("closePrivacyBtn").addEventListener("click", closePrivacy);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePrivacy();
+      });
+    }
+
+    /* ===========================================================
+       3. 3-SLIDE AUTO-PLAYING & SWIPEABLE CAROUSEL
+    =========================================================== */
+    function initCarousel() {
+      const track = document.getElementById("carouselTrack");
+      const dots = Array.from(document.querySelectorAll(".dot-btn"));
+      const totalSlides = dots.length;
+      let current = 0;
+      let autoTimer = null;
+      let startX = 0;
+
+      function goToSlide(idx) {
+        current = (idx + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => goToSlide(current + 1), 4500);
+      }
+
+      function stopAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          goToSlide(Number(dot.getAttribute("data-slide")));
+          startAuto();
+        });
+      });
+
+      track.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        stopAuto();
+      }, { passive: true });
+
+      track.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) {
+          goToSlide(diff < 0 ? current + 1 : current - 1);
+        }
+        startAuto();
+      }, { passive: true });
+
+      startAuto();
+    }
+
+    /* ===========================================================
+       4. 20 HIGH-YIELD NURSING OFFICER EXAM MCQS (NORCET / RRB)
+    =========================================================== */
+    const DEMO_QUESTIONS = [
+      {
+        subject: "Pharmacology",
+        question: "Which drug is the specific antidote for Heparin overdose in a hospitalized patient?",
+        options: ["Vitamin K (Phytonadione)", "Protamine Sulfate", "N-Acetylcysteine", "Flumazenil"],
+        correct: 1,
+        rationale: [
+          "Protamine Sulfate is a positively charged basic protein that binds to negatively charged Heparin, neutralizing its anticoagulant effect.",
+          "Vitamin K is the antidote for Warfarin, N-Acetylcysteine for Paracetamol, and Flumazenil for Benzodiazepines."
+        ]
+      },
+      {
+        subject: "Pharmacology",
+        question: "A patient receiving Digoxin reports nausea, yellow-green halos around lights, and has an apical pulse of 52 bpm. Which antidote is used for severe Digoxin toxicity?",
+        options: ["Atropine Sulfate", "Digoxin Immune Fab (Digibind)", "Naloxone", "Calcium Gluconate"],
+        correct: 1,
+        rationale: [
+          "Digoxin Immune Fab (Digibind) binds free digoxin molecules in the bloodstream to reverse life-threatening toxicity.",
+          "Always hold Digoxin if the adult apical pulse is below 60 beats/min and check serum potassium (hypokalemia worsens toxicity)."
+        ]
+      },
+      {
+        subject: "Pharmacology",
+        question: "Which laboratory parameter is most important to monitor for a patient on oral Warfarin therapy?",
+        options: ["Activated Partial Thromboplastin Time (aPTT)", "Prothrombin Time / INR", "Bleeding Time", "Serum Fibrinogen"],
+        correct: 1,
+        rationale: [
+          "Warfarin inhibits Vitamin K-dependent clotting factors (II, VII, IX, X) and is monitored via PT/INR (therapeutic INR is usually 2.0–3.0).",
+          "aPTT is used to monitor Unfractionated Heparin therapy."
+        ]
+      },
+      {
+        subject: "OBG Nursing",
+        question: "Before administering the next dose of Magnesium Sulfate (MgSO4) in severe pre-eclampsia, which finding requires the nurse to HOLD the drug immediately?",
+        options: ["Respiratory rate of 10 breaths/min", "Urine output of 45 mL/hour", "Deep tendon reflexes (DTR) 2+", "Blood pressure 150/96 mmHg"],
+        correct: 0,
+        rationale: [
+          "MgSO4 toxicity causes CNS and respiratory depression. Hold the drug if RR < 12/min, patellar reflex is absent, or urine output < 30 mL/hr.",
+          "Keep 10% Calcium Gluconate ready at the bedside as the specific antidote."
+        ]
+      },
+      {
+        subject: "Medical-Surgical Nursing",
+        question: "Using the Parkland formula (4 mL × kg × %TBSA), how much Ringer's Lactate should be infused in the FIRST 8 hours for a 70 kg adult with 40% TBSA burns?",
+        options: ["2,800 mL", "5,600 mL", "8,400 mL", "11,200 mL"],
+        correct: 1,
+        rationale: [
+          "Total 24-hour fluid = 4 mL × 70 kg × 40 = 11,200 mL.",
+          "Half of the total volume (5,600 mL) is infused in the first 8 hours from the time of burn, and the remaining half over the next 16 hours."
+        ]
+      },
+      {
+        subject: "Medical-Surgical Nursing",
+        question: "Which set of vital sign changes represents Cushing's Triad, a late sign of increased Intracranial Pressure (ICP)?",
+        options: [
+          "Hypotension, tachycardia, and tachypnea",
+          "Widening pulse pressure (hypertension), bradycardia, and irregular respirations",
+          "Narrowing pulse pressure, bradycardia, and hyperthermia",
+          "Hypertension, tachycardia, and shallow breathing"
+        ],
+        correct: 1,
+        rationale: [
+          "Cushing's Triad consists of systolic hypertension with widening pulse pressure, bradycardia, and irregular/Cheyne-Stokes respirations.",
+          "It indicates severe brainstem compression and impending herniation requiring urgent intervention."
+        ]
+      },
+      {
+        subject: "Medical-Surgical Nursing",
+        question: "Which classic ECG change is most characteristic of severe Hyperkalemia (Serum K+ > 6.5 mEq/L)?",
+        options: ["Prominent U wave", "Tall, peaked (tented) T waves", "ST-segment depression only", "Shortened PR interval"],
+        correct: 1,
+        rationale: [
+          "Hyperkalemia produces tall, peaked T waves, widened QRS complexes, and flattened P waves.",
+          "Prominent U waves and flattened T waves are classic signs of Hypokalemia."
+        ]
+      },
+      {
+        subject: "Medical-Surgical Nursing",
+        question: "Carpal spasm elicited by inflating a blood pressure cuff above systolic pressure for 3 minutes (Trousseau's sign) indicates which electrolyte imbalance?",
+        options: ["Hypernatremia", "Hypocalcemia", "Hypermagnesemia", "Hyperkalemia"],
+        correct: 1,
+        rationale: [
+          "Trousseau's sign and Chvostek's sign indicate neuromuscular irritability caused by Hypocalcemia (normal serum calcium: 8.5–10.5 mg/dL).",
+          "Commonly seen after accidental parathyroid removal during thyroidectomy."
+        ]
+      },
+      {
+        subject: "Medical-Surgical Nursing",
+        question: "A patient with a central venous catheter suddenly develops dyspnea, chest pain, and hypotension, suggesting a venous air embolism. What is the priority nursing position?",
+        options: ["High Fowler's position", "Supine flat position", "Left lateral Trendelenburg (Durant's) position", "Right lateral Sims' position"],
+        correct: 2,
+        rationale: [
+          "Left lateral Trendelenburg position traps the air embolus in the apex of the right atrium/ventricle, preventing it from entering the pulmonary artery.",
+          "Immediately clamp the catheter, administer 100% oxygen, and notify the physician."
+        ]
+      },
+      {
+        subject: "OBG Nursing",
+        question: "According to Naegele's Rule, if a pregnant woman's Last Menstrual Period (LMP) started on June 10, what is her Expected Date of Delivery (EDD)?",
+        options: ["March 10", "March 17", "April 17", "February 17"],
+        correct: 1,
+        rationale: [
+          "Naegele's Rule: Add 9 calendar months and 7 days to the first day of the LMP (or subtract 3 months and add 7 days).",
+          "June 10 + 9 months = March 10; + 7 days = March 17."
+        ]
+      },
+      {
+        subject: "OBG Nursing",
+        question: "What is the first-line uterotonic drug of choice for the prevention and management of atonic Postpartum Hemorrhage (PPH)?",
+        options: ["Methylergometrine", "Oxytocin", "Magnesium Sulfate", "Terbutaline"],
+        correct: 1,
+        rationale: [
+          "Oxytocin (10 IU IM/IV) is the first-line drug for Active Management of Third Stage of Labor (AMTSL) and atonic PPH.",
+          "Uterine atony is the most common cause of primary PPH."
+        ]
+      },
+      {
+        subject: "OBG Nursing",
+        question: "Which is the correct normal chronological sequence of Lochia discharge during the puerperium?",
+        options: [
+          "Lochia Alba → Lochia Serosa → Lochia Rubra",
+          "Lochia Rubra → Lochia Serosa → Lochia Alba",
+          "Lochia Serosa → Lochia Rubra → Lochia Alba",
+          "Lochia Rubra → Lochia Alba → Lochia Serosa"
+        ],
+        correct: 1,
+        rationale: [
+          "Lochia Rubra (red, days 1–4) → Lochia Serosa (pink/brownish, days 5–9) → Lochia Alba (yellowish-white, days 10–15+).",
+          "Foul-smelling lochia or return to bright red bleeding suggests infection or retained products."
+        ]
+      },
+      {
+        subject: "OBG Nursing",
+        question: "Which Leopold's maneuver is performed to determine which fetal part (head or breech) occupies the uterine fundus?",
+        options: ["First maneuver (Fundal grip)", "Second maneuver (Umbilical grip)", "Third maneuver (Pawlik's grip)", "Fourth maneuver (Pelvic grip)"],
+        correct: 0,
+        rationale: [
+          "First maneuver (Fundal grip) identifies the fetal part in the fundus. Second maneuver locates the fetal back/limbs.",
+          "Third maneuver (Pawlik's) assesses the presenting part, and fourth maneuver determines engagement."
+        ]
+      },
+      {
+        subject: "Community Health Nursing",
+        question: "What is the recommended cold chain storage temperature range for most routine vaccines at the Primary Health Centre (PHC) ILR?",
+        options: ["-20°C to -10°C", "+2°C to +8°C", "+8°C to +15°C", "0°C to +2°C"],
+        correct: 1,
+        rationale: [
+          "Most vaccines in the Ice-Lined Refrigerator (ILR) at PHC level are stored strictly between +2°C and +8°C.",
+          "Freeze-sensitive vaccines (T-series: DPT, TT, Hep B, Pentavalent) must never be frozen."
+        ]
+      },
+      {
+        subject: "Community Health Nursing",
+        question: "Under India's Universal Immunization Programme (UIP), what is the correct route and site for administering the BCG vaccine?",
+        options: [
+          "Intramuscular — anterolateral thigh",
+          "Subcutaneous — right upper arm",
+          "Intradermal — left upper arm (deltoid)",
+          "Oral — 2 drops"
+        ],
+        correct: 2,
+        rationale: [
+          "BCG (0.05 mL at birth; 0.1 mL after 1 month) is given strictly Intradermally on the left upper arm using a tuberculin syringe.",
+          "A small wheal confirms correct intradermal placement and later forms a permanent scar."
+        ]
+      },
+      {
+        subject: "Community Health Nursing",
+        question: "Koplik's spots (small bluish-white spots on a red base on the buccal mucosa opposite the lower molars) are pathognomonic of which disease?",
+        options: ["Rubella (German Measles)", "Rubeola (Measles)", "Chickenpox (Varicella)", "Mumps"],
+        correct: 1,
+        rationale: [
+          "Koplik's spots appear 1–2 days before the maculopapular rash in Measles (Rubeola) and are diagnostic.",
+          "Measles also presents with the 3 Cs: Cough, Coryza, and Conjunctivitis."
+        ]
+      },
+      {
+        subject: "Pediatrics",
+        question: "At what exact intervals after birth is the newborn APGAR score routinely assessed?",
+        options: ["1 minute and 5 minutes", "5 minutes and 15 minutes", "Immediately and at 10 minutes", "2 minutes and 10 minutes"],
+        correct: 0,
+        rationale: [
+          "APGAR (Appearance, Pulse, Grimace, Activity, Respiration) is assessed at 1 minute (tolerance to birth) and 5 minutes (adaptation to extrauterine life).",
+          "A score of 7–10 is normal; 0–3 indicates severe distress requiring immediate resuscitation."
+        ]
+      },
+      {
+        subject: "Pediatrics",
+        question: "What is the total osmolarity of the WHO-recommended Low-Osmolarity Oral Rehydration Solution (ORS)?",
+        options: ["311 mOsm/L", "245 mOsm/L", "180 mOsm/L", "290 mOsm/L"],
+        correct: 1,
+        rationale: [
+          "WHO Low-Osmolarity ORS has a total osmolarity of 245 mOsm/L (Na+ 75, Cl- 65, Glucose 75, K+ 20, Citrate 10 mmol/L).",
+          "It reduces stool output, vomiting, and the need for unscheduled IV fluids in acute diarrhea."
+        ]
+      },
+      {
+        subject: "Mental Health Nursing",
+        question: "What is the normal therapeutic serum range for Lithium Carbonate in the maintenance treatment of Bipolar Disorder?",
+        options: ["0.1 – 0.4 mEq/L", "0.6 – 1.2 mEq/L", "1.5 – 2.5 mEq/L", "2.5 – 3.5 mEq/L"],
+        correct: 1,
+        rationale: [
+          "Lithium has a narrow therapeutic index of 0.6 to 1.2 mEq/L. Toxicity typically begins above 1.5 mEq/L.",
+          "Patients should maintain adequate daily fluid and normal sodium intake to prevent lithium retention."
+        ]
+      },
+      {
+        subject: "Fundamentals of Nursing",
+        question: "What is the normal Central Venous Pressure (CVP) range in a healthy adult measured in mmHg?",
+        options: ["2 – 8 mmHg", "15 – 25 mmHg", "25 – 35 mmHg", "0 – 1 mmHg"],
+        correct: 0,
+        rationale: [
+          "Normal adult CVP is 2–8 mmHg (or 5–10 cm H2O), reflecting right atrial pressure and intravascular fluid volume status.",
+          "Low CVP indicates hypovolemia; elevated CVP suggests fluid overload or right-sided heart failure."
+        ]
+      }
+    ];
+
+    /* ===========================================================
+       5. CBT ENGINE (START -> EXAM -> CONFIRM -> REVIEW)
+    =========================================================== */
+    function initCbtDemo() {
+      let currentIndex = 0;
+      let answers = new Array(DEMO_QUESTIONS.length).fill(null);
+      let markedReview = new Array(DEMO_QUESTIONS.length).fill(false);
+      let timeLeft = 20 * 60; // 20:00 minutes
+      let timerId = null;
+      let submitted = false;
+      let currentFilter = "all";
+
+      const elStartScreen = document.getElementById("cbtStartScreen");
+      const elExamWrapper = document.getElementById("cbtExamWrapper");
+      const elResultView = document.getElementById("cbtResultView");
+      const elTimer = document.getElementById("cbtTimer");
+      const elTimerText = document.getElementById("cbtTimerText");
+      const elQNum = document.getElementById("cbtQNum");
+      const elQSubject = document.getElementById("cbtQSubject");
+      const elQText = document.getElementById("cbtQText");
+      const elOptions = document.getElementById("cbtOptions");
+      const elPalette = document.getElementById("cbtPalette");
+
+      const btnStartTest = document.getElementById("btnStartTest");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnClear = document.getElementById("btnClear");
+      const btnReview = document.getElementById("btnReview");
+      const btnNext = document.getElementById("btnNext");
+      const btnSubmit = document.getElementById("btnSubmit");
+      const btnRetake = document.getElementById("btnRetake");
+
+      // Submit Confirmation Modal
+      const submitModal = document.getElementById("submitModal");
+      const closeSubmitModalBtn = document.getElementById("closeSubmitModalBtn");
+      const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+      const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+
+      function updateTimerDisplay() {
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const secs = String(timeLeft % 60).padStart(2, "0");
+        elTimerText.textContent = `${mins}:${secs}`;
+        elTimer.classList.toggle("danger", timeLeft <= 120);
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        updateTimerDisplay();
+        timerId = setInterval(() => {
+          if (submitted) return;
+          timeLeft--;
+          updateTimerDisplay();
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            finalizeSubmission();
+          }
+        }, 1000);
+      }
+
+      function renderPalette() {
+        elPalette.innerHTML = "";
+        DEMO_QUESTIONS.forEach((_, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "palette-btn";
+          if (markedReview[i]) btn.classList.add("review");
+          else if (answers[i] !== null) btn.classList.add("answered");
+          if (i === currentIndex) btn.classList.add("current");
+          btn.textContent = String(i + 1);
+          btn.addEventListener("click", () => {
+            currentIndex = i;
+            renderQuestion();
+          });
+          elPalette.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const q = DEMO_QUESTIONS[currentIndex];
+        elQNum.textContent = `Question ${currentIndex + 1} of ${DEMO_QUESTIONS.length}`;
+        elQSubject.textContent = q.subject;
+        elQText.textContent = q.question;
+
+        elOptions.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (answers[currentIndex] === idx ? " selected" : "");
+          btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => {
+            answers[currentIndex] = idx;
+            renderQuestion();
+          });
+          elOptions.appendChild(btn);
+        });
+
+        btnPrev.disabled = currentIndex === 0;
+        btnReview.classList.toggle("marked", markedReview[currentIndex]);
+        btnReview.textContent = markedReview[currentIndex] ? "Unmark Review" : "Mark for Review";
+        btnNext.textContent = currentIndex === DEMO_QUESTIONS.length - 1 ? "Save" : "Save & Next";
+        renderPalette();
+      }
+
+      function openSubmitModal() {
+        const attempted = answers.filter((a) => a !== null).length;
+        const unattempted = DEMO_QUESTIONS.length - attempted;
+        const marked = markedReview.filter(Boolean).length;
+
+        document.getElementById("sumAttempted").textContent = String(attempted);
+        document.getElementById("sumUnattempted").textContent = String(unattempted);
+        document.getElementById("sumMarked").textContent = String(marked);
+        submitModal.classList.add("open");
+      }
+
+      function closeSubmitModal() {
+        submitModal.classList.remove("open");
+      }
+
+      function renderReviewList(filter) {
+        currentFilter = filter;
+        document.querySelectorAll("#reviewFilterTabs .filter-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.getAttribute("data-filter") === filter);
+        });
+
+        const list = document.getElementById("resRationaleList");
+        list.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        let shownCount = 0;
+
+        DEMO_QUESTIONS.forEach((q, i) => {
+          const userAns = answers[i];
+          const status = userAns === null ? "skipped" : (userAns === q.correct ? "correct" : "wrong");
+          if (filter !== "all" && status !== filter) return;
+          shownCount++;
+
+          let statusClass = "status-skipped";
+          let statusText = "Skipped (0)";
+          if (status === "correct") {
+            statusClass = "status-correct";
+            statusText = "Correct (+1.00)";
+          } else if (status === "wrong") {
+            statusClass = "status-wrong";
+            statusText = `Wrong (-0.33) • Your Answer: (${letters[userAns]})`;
+          }
+
+          const card = document.createElement("div");
+          card.className = "rationale-card";
+          card.innerHTML = `
+            <span class="rationale-status ${statusClass}">${statusText}</span>
+            <div class="rationale-q">Q${i + 1}. [${q.subject}] ${q.question}</div>
+            <div class="rationale-ans">Correct Answer: (${letters[q.correct]}) ${q.options[q.correct]}</div>
+            <div class="rationale-box">
+              <div class="rationale-box-title">Clinical Rationale</div>
+              <ul class="rationale-points">
+                ${q.rationale.map((pt) => `<li>${pt}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        if (shownCount === 0) {
+          list.innerHTML = `<div class="rationale-card" style="text-align:center;color:#64748b;font-weight:600;">No questions in this category.</div>`;
+        }
+      }
+
+      function finalizeSubmission() {
+        if (submitted) return;
+        submitted = true;
+        clearInterval(timerId);
+        closeSubmitModal();
+
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+
+        DEMO_QUESTIONS.forEach((q, i) => {
+          if (answers[i] === null) skipped++;
+          else if (answers[i] === q.correct) correct++;
+          else wrong++;
+        });
+
+        const rawScore = correct * 1.0 - wrong * 0.33;
+        const totalScore = Math.max(0, rawScore);
+        const attempted = correct + wrong;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+        document.getElementById("resTotalScore").textContent = `${totalScore.toFixed(2)} / ${DEMO_QUESTIONS.length}.00`;
+        document.getElementById("resCorrect").textContent = String(correct);
+        document.getElementById("resWrong").textContent = String(wrong);
+        document.getElementById("resSkipped").textContent = String(skipped);
+        document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+
+        // Update filter tab labels with counts
+        const tabs = document.querySelectorAll("#reviewFilterTabs .filter-tab");
+        tabs[0].textContent = `All (${DEMO_QUESTIONS.length})`;
+        tabs[1].textContent = `Correct (${correct})`;
+        tabs[2].textContent = `Wrong (${wrong})`;
+        tabs[3].textContent = `Skipped (${skipped})`;
+
+        renderReviewList("all");
+
+        elExamWrapper.classList.remove("active");
+        elResultView.classList.add("active");
+        document.getElementById("demo-test").scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Event Listeners
+      btnStartTest.addEventListener("click", () => {
+        currentIndex = 0;
+        answers = new Array(DEMO_QUESTIONS.length).fill(null);
+        markedReview = new Array(DEMO_QUESTIONS.length).fill(false);
+        timeLeft = 20 * 60;
+        submitted = false;
+
+        elStartScreen.style.display = "none";
+        elResultView.classList.remove("active");
+        elExamWrapper.classList.add("active");
+        renderQuestion();
+        startTimer();
+      });
+
+      btnPrev.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", () => {
+        answers[currentIndex] = null;
+        renderQuestion();
+      });
+
+      btnReview.addEventListener("click", () => {
+        markedReview[currentIndex] = !markedReview[currentIndex];
+        renderQuestion();
+      });
+
+      btnNext.addEventListener("click", () => {
+        if (currentIndex < DEMO_QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        }
+      });
+
+      btnSubmit.addEventListener("click", openSubmitModal);
+      closeSubmitModalBtn.addEventListener("click", closeSubmitModal);
+      cancelSubmitBtn.addEventListener("click", closeSubmitModal);
+      confirmSubmitBtn.addEventListener("click", finalizeSubmission);
+      submitModal.addEventListener("click", (e) => {
+        if (e.target === submitModal) closeSubmitModal();
+      });
+
+      document.querySelectorAll("#reviewFilterTabs .filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          renderReviewList(tab.getAttribute("data-filter"));
+        });
+      });
+
+      btnRetake.addEventListener("click", () => {
+        clearInterval(timerId);
+        submitted = false;
+        elResultView.classList.remove("active");
+        elExamWrapper.classList.remove("active");
+        elStartScreen.style.display = "block";
+        document.getElementById("demo-test").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    /* ===========================================================
+       6. INITIALIZE APPLICATION
+    =========================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initConfigLinks();
+      initUIControls();
+      initCarousel();
+      initCbtDemo();
+      document.getElementById("footerYear").textContent = String(new Date().getFullYear());
+    });
+  </script>
+</body>
+</html>
