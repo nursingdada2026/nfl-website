@@ -1409,9 +1409,100 @@
     }
 
     /* =========================================================
+       8B. MSN 100-Q MEGA CBT ADD-ON STYLES
+    ========================================================== */
+    .msn-start-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-share-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy-deep);
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-share-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-share-outline:active {
+      transform: scale(0.98);
+    }
+
+    .msn-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 2px 4px 2px 2px;
+    }
+
+    .msn-cat-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .msn-result-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .msn-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy-deep);
+      color: #ffffff;
+      border: 1px solid rgba(0, 198, 255, 0.45);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .msn-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================================
        9. AUTOMATIC RESPONSIVE BREAKPOINTS (MOBILE -> LAPTOP)
     ========================================================== */
     @media (min-width: 640px) {
+      .msn-start-actions {
+        flex-direction: row;
+      }
+
       .hero-actions {
         flex-direction: row;
         justify-content: center;
@@ -1529,6 +1620,7 @@
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="#home">Home</a>
         <a href="#demo-test">Demo Test</a>
+        <a href="#msn-test">100-Q MSN Test</a>
         <a href="#features">Features</a>
       </nav>
     </div>
@@ -1594,6 +1686,15 @@
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
         </svg>
         Free Demo Test
+      </a>
+      <a href="#msn-test" class="drawer-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        100-Q MSN Test
       </a>
       <a href="#features" class="drawer-link">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1917,6 +2018,182 @@
     </section>
 
     <!-- =========================================================
+         100-QUESTION MSN MEGA CBT TEST SECTION (BELOW DEMO TEST)
+    ========================================================== -->
+    <section id="msn-test" class="section-pad" style="padding-top: 0;">
+      <div class="container">
+        <div class="cbt-shell">
+
+          <!-- STEP 1: PRE-TEST INSTRUCTIONS & START SCREEN -->
+          <div id="msnStartScreen" class="cbt-start-screen">
+            <span class="start-badge">FREE MEGA CBT • 4 EXAM PATTERNS</span>
+            <h2 class="start-title">Medical-Surgical Nursing (MSN) — 100-Q Mega CBT Mock</h2>
+
+            <div class="start-pills">
+              <div class="start-pill">
+                <div class="start-pill-val">100 Questions</div>
+                <div class="start-pill-lbl">4 High-Yield Categories</div>
+              </div>
+              <div class="start-pill">
+                <div class="start-pill-val">90 Minutes</div>
+                <div class="start-pill-lbl">Live CBT Timer</div>
+              </div>
+              <div class="start-pill">
+                <div class="start-pill-val" style="color:#059669;">+1.00 Mark</div>
+                <div class="start-pill-lbl">Correct Answer</div>
+              </div>
+              <div class="start-pill">
+                <div class="start-pill-val" style="color:#dc2626;">-0.33 Mark</div>
+                <div class="start-pill-lbl">Wrong Answer</div>
+              </div>
+            </div>
+
+            <div class="start-instructions">
+              <h4>MSN MEGA TEST INSTRUCTIONS</h4>
+              <ul>
+                <li>Covers <strong>100 high-yield Medical-Surgical Nursing questions</strong>: 25 High-Yield Clinical, 25 Statement-Based, 25 Priority-Wise, and 25 Nursing Responsibility questions.</li>
+                <li>The <strong>90:00 minute</strong> countdown timer starts immediately upon clicking <strong>Start 100-Q MSN Test</strong>.</li>
+                <li>Exact AIIMS NORCET marking: <strong>+1.00</strong> for correct, <strong>-0.33</strong> (1/3rd negative) for wrong, and <strong>0</strong> for unattempted questions.</li>
+                <li>Includes full <strong>1–100 Question Palette</strong>, Mark for Review, Instant Scorecard, and Clinical Rationales for all 100 questions.</li>
+              </ul>
+            </div>
+
+            <div class="msn-start-actions">
+              <button id="btnMsnStart" type="button" class="btn-start-test">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Start 100-Q MSN Test
+              </button>
+              <button id="btnMsnShareStart" type="button" class="btn-share-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                Share Test Link
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: ACTIVE 100-QUESTION MSN CBT INTERFACE -->
+          <div id="msnExamWrapper" class="cbt-exam-wrapper">
+            <div class="cbt-topbar">
+              <div class="cbt-topbar-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                NFL 100-Q MSN Mega CBT
+              </div>
+              <div id="msnTimer" class="cbt-timer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="msnTimerText">90:00</span>
+              </div>
+            </div>
+
+            <div class="cbt-body-grid">
+              <div class="cbt-question-area">
+                <div class="cbt-q-meta">
+                  <span id="msnQNum" class="cbt-q-num">Question 1 of 100</span>
+                  <span id="msnQCat" class="msn-cat-badge">High-Yield Clinical</span>
+                </div>
+
+                <p id="msnQText" class="cbt-q-text" style="white-space:pre-line;"></p>
+                <div id="msnOptions" class="cbt-options"></div>
+
+                <div class="cbt-controls">
+                  <div class="cbt-controls-group">
+                    <button id="btnMsnPrev" type="button" class="btn-cbt btn-cbt-outline">Previous</button>
+                    <button id="btnMsnClear" type="button" class="btn-cbt btn-cbt-outline">Clear</button>
+                    <button id="btnMsnReview" type="button" class="btn-cbt btn-cbt-review">Mark for Review</button>
+                  </div>
+                  <div class="cbt-controls-group">
+                    <button id="btnMsnNext" type="button" class="btn-cbt btn-cbt-next">Save &amp; Next</button>
+                    <button id="btnMsnSubmit" type="button" class="btn-cbt btn-cbt-submit">Submit Test</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scrollable 1-100 Question Palette -->
+              <div class="cbt-palette-panel">
+                <div>
+                  <div class="palette-title">Question Palette (1 – 100)</div>
+                  <div id="msnPalette" class="msn-palette-grid"></div>
+                  <div class="palette-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Answered</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span> Review</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#ffffff;border:1.5px solid #cbd5e1;"></span> Unvisited</span>
+                  </div>
+                </div>
+                <div class="marking-note">
+                  <strong>NORCET Marking:</strong><br />
+                  Correct: <strong>+1.00</strong> &nbsp;|&nbsp; Wrong: <strong>-0.33</strong> &nbsp;|&nbsp; Skipped: <strong>0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: MSN SCORECARD & RATIONALES -->
+          <div id="msnResultView" class="scorecard-wrap">
+            <div class="scorecard-banner">
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;">
+                NFL 100-Q MSN Mega CBT Scorecard
+              </div>
+              <div id="msnResTotalScore" class="score-big">0.00 / 100.00</div>
+              <div class="score-stats-row">
+                <div class="score-stat-box">
+                  <div id="msnResCorrect" class="score-stat-num" style="color:#34d399;">0</div>
+                  <div class="score-stat-lbl">Correct</div>
+                </div>
+                <div class="score-stat-box">
+                  <div id="msnResWrong" class="score-stat-num" style="color:#f87171;">0</div>
+                  <div class="score-stat-lbl">Wrong</div>
+                </div>
+                <div class="score-stat-box">
+                  <div id="msnResSkipped" class="score-stat-num" style="color:#cbd5e1;">0</div>
+                  <div class="score-stat-lbl">Skipped</div>
+                </div>
+                <div class="score-stat-box">
+                  <div id="msnResAccuracy" class="score-stat-num" style="color:#fbbf24;">0%</div>
+                  <div class="score-stat-lbl">Accuracy</div>
+                </div>
+              </div>
+              <div class="msn-result-actions">
+                <button id="btnMsnRetake" type="button" class="btn-primary" style="padding:12px 22px;font-size:14.5px;">
+                  Retake Test
+                </button>
+                <button id="btnMsnShareResult" type="button" class="btn-share-outline" style="padding:11px 20px;font-size:14px;">
+                  Share Test Link
+                </button>
+              </div>
+            </div>
+
+            <div class="rationale-section">
+              <div class="review-header-row">
+                <h3 class="rationale-heading">Answer Key &amp; Clinical Rationales (100 Qs)</h3>
+                <div id="msnReviewFilterTabs" class="filter-tabs">
+                  <button type="button" class="filter-tab active" data-filter="all">All (100)</button>
+                  <button type="button" class="filter-tab" data-filter="correct">Correct</button>
+                  <button type="button" class="filter-tab" data-filter="wrong">Wrong</button>
+                  <button type="button" class="filter-tab" data-filter="skipped">Skipped</button>
+                </div>
+              </div>
+              <div id="msnResRationaleList" class="rationale-list"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          COMPACT 3-CARD FEATURES SECTION (NO EXTRA DOWNLOAD BTN)
     ========================================================== -->
     <section id="features" class="section-pad" style="padding-top: 6px;">
@@ -2035,6 +2312,46 @@
       </div>
     </div>
   </div>
+
+  <!-- =========================================================
+       MSN 100-Q SUBMIT CONFIRMATION MODAL & TOAST
+  ========================================================== -->
+  <div id="msnSubmitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="msnSubmitModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="msnSubmitModalTitle" style="font-size:16px;font-weight:800;">Submit 100-Q MSN Test?</h3>
+        <button id="closeMsnSubmitModalBtn" type="button" class="drawer-close-btn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Please review your 100-Q MSN attempt summary before final submission:</p>
+        <div class="submit-summary-grid">
+          <div class="submit-summary-box">
+            <div id="msnSumAttempted" class="submit-summary-num" style="color:#059669;">0</div>
+            <div class="submit-summary-lbl">Attempted</div>
+          </div>
+          <div class="submit-summary-box">
+            <div id="msnSumUnattempted" class="submit-summary-num" style="color:#64748b;">100</div>
+            <div class="submit-summary-lbl">Unattempted</div>
+          </div>
+          <div class="submit-summary-box">
+            <div id="msnSumMarked" class="submit-summary-num" style="color:#7c3aed;">0</div>
+            <div class="submit-summary-lbl">Marked Review</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelMsnSubmitBtn" type="button" class="btn-cbt btn-cbt-outline">Back to Test</button>
+          <button id="confirmMsnSubmitBtn" type="button" class="btn-cbt btn-cbt-submit">Confirm Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="msnToast" class="msn-toast" role="status" aria-live="polite">Link Copied!</div>
 
   <!-- =========================================================
        PRIVACY POLICY MODAL
@@ -2681,6 +2998,432 @@
     }
 
     /* ===========================================================
+       5B. 100-QUESTION MSN MEGA CBT DATA & ENGINE (INDEPENDENT)
+    =========================================================== */
+    const MSN_RAW_DATA = [
+      // Q1-Q25: High-Yield Clinical
+      ["High-Yield Clinical", "Which cardiac biomarker is the gold-standard, most specific indicator of acute myocardial infarction (MI)?", ["Myoglobin", "Cardiac Troponin I / T", "CK-MM", "Lactate Dehydrogenase"], 1, ["Troponin I and T rise within 3–4 hours of myocardial necrosis and remain elevated for 7–14 days.", "Myoglobin rises earliest but lacks cardiac specificity."]],
+      ["High-Yield Clinical", "A patient with acute ischemic stroke arrives within 2 hours of symptom onset. After non-contrast CT rules out hemorrhage, the definitive IV thrombolytic is:", ["Streptokinase", "Alteplase (tPA)", "Clopidogrel", "Low-molecular-weight heparin"], 1, ["IV Alteplase (tPA) is administered within 3 to 4.5 hours of symptom onset to dissolve the occluding thrombus.", "Non-contrast CT head is mandatory first to exclude intracranial hemorrhage."]],
+      ["High-Yield Clinical", "Which triad of laboratory findings is diagnostic of Diabetic Ketoacidosis (DKA)?", ["Blood glucose >250 mg/dL, metabolic acidosis (pH <7.3), positive ketones", "Blood glucose >600 mg/dL, normal pH, absent ketones", "Hypoglycemia, metabolic alkalosis, hypernatremia", "Blood glucose 180 mg/dL, respiratory acidosis, hypokalemia"], 0, ["Insulin deficiency in DKA triggers lipolysis and ketone production, causing high anion gap metabolic acidosis.", "HHNS in Type 2 DM presents with extreme hyperglycemia (>600 mg/dL) without significant ketosis."]],
+      ["High-Yield Clinical", "Using the Parkland formula (4 mL × kg × %TBSA), how much Ringer's Lactate is required in the FIRST 8 hours for an 80 kg adult with 50% TBSA burns?", ["4,000 mL", "8,000 mL", "12,000 mL", "16,000 mL"], 1, ["Total 24-hour volume = 4 × 80 × 50 = 16,000 mL.", "Half (8,000 mL) is infused in the first 8 hours from the time of burn, and the remaining half over the next 16 hours."]],
+      ["High-Yield Clinical", "Which clinical sign is characteristic of early (warm) septic shock?", ["Cold, clammy extremities and narrow pulse pressure", "Warm, flushed skin, bounding pulses, and low systemic vascular resistance", "Bradycardia and hypothermia", "Jugular venous distension and muffled heart sounds"], 1, ["Early distributive (septic) shock causes massive peripheral vasodilation, producing warm skin and a hyperdynamic state.", "Prompt broad-spectrum antibiotics and isotonic fluid resuscitation are critical."]],
+      ["High-Yield Clinical", "In hypovolemic shock, which early compensatory mechanism maintains blood pressure before hypotension develops?", ["Parasympathetic stimulation causing bradycardia", "Sympathetic activation causing tachycardia and peripheral vasoconstriction", "Increased urine output", "Systemic vasodilation"], 1, ["Baroreceptors trigger catecholamine release, increasing heart rate and constricting peripheral vessels to preserve vital organ perfusion.", "Tachycardia is the earliest reliable vital sign change in hypovolemic shock."]],
+      ["High-Yield Clinical", "Interpret the following ABG of a COPD patient: pH 7.28, PaCO2 60 mmHg, HCO3- 26 mEq/L.", ["Uncompensated respiratory acidosis", "Compensated respiratory acidosis", "Uncompensated metabolic acidosis", "Respiratory alkalosis"], 0, ["Low pH (<7.35) with elevated PaCO2 (>45 mmHg) and normal HCO3- (22–26 mEq/L) confirms uncompensated respiratory acidosis.", "Target SpO2 in COPD is 88–92% to avoid suppressing the hypoxic drive."]],
+      ["High-Yield Clinical", "During an acute severe asthma attack, the sudden disappearance of wheezing ('silent chest') indicates:", ["Complete resolution of bronchospasm", "Impending respiratory arrest due to minimal air movement", "Normal lung recovery", "Pneumothorax resolution"], 1, ["A silent chest means airways are so severely constricted that airflow is insufficient to generate wheezing.", "This is a life-threatening emergency requiring immediate intubation readiness and aggressive bronchodilation."]],
+      ["High-Yield Clinical", "Absent breath sounds on one side, tracheal deviation to the opposite side, and hypotension indicate:", ["Simple pleural effusion", "Tension pneumothorax", "Lobar pneumonia", "Pulmonary fibrosis"], 1, ["Air enters the pleural space on inspiration without escaping, collapsing the lung and shifting the mediastinum.", "Mediastinal shift kinks the vena cava, causing obstructive shock."]],
+      ["High-Yield Clinical", "Asterixis (flapping hand tremor) and confusion in a patient with liver cirrhosis and ascites are caused by:", ["Hypocalcemia", "Elevated serum ammonia (Hepatic Encephalopathy)", "Hypoglycemia", "Hypernatremia"], 1, ["The failing liver cannot convert ammonia to urea, leading to neurotoxicity.", "Lactulose is administered to acidify colonic contents and excrete ammonia in stool."]],
+      ["High-Yield Clinical", "Grey-Turner's sign (flank ecchymosis) and Cullen's sign (periumbilical ecchymosis) are classic indicators of:", ["Acute appendicitis", "Acute hemorrhagic pancreatitis", "Cholelithiasis", "Hiatal hernia"], 1, ["Retroperitoneal bleeding from autodigestion of pancreatic tissue tracks to the flanks and umbilicus.", "Serum lipase is the most specific diagnostic enzyme for acute pancreatitis."]],
+      ["High-Yield Clinical", "During the oliguric phase of Acute Kidney Injury (AKI), which electrolyte abnormality is most immediately life-threatening?", ["Hypokalemia", "Hyperkalemia", "Hypophosphatemia", "Hypercalcemia"], 1, ["Impaired renal excretion causes rapid potassium accumulation, risking fatal ventricular arrhythmias.", "Continuous ECG monitoring is essential in oliguric AKI."]],
+      ["High-Yield Clinical", "Tall, peaked (tented) T waves and widened QRS complexes on an ECG are hallmark findings of:", ["Hypokalemia", "Hyperkalemia", "Hypomagnesemia", "Hypernatremia"], 1, ["Hyperkalemia accelerates myocardial repolarization and slows conduction.", "IV 10% Calcium Gluconate is given first to stabilize the cardiac membrane."]],
+      ["High-Yield Clinical", "A patient with untreated Graves' disease develops fever 40.4°C, heart rate 168/min, and delirium. This emergency is:", ["Myxedema coma", "Thyroid storm (thyrotoxic crisis)", "Addisonian crisis", "Cushing's syndrome"], 1, ["Thyroid storm is an acute hypermetabolic crisis triggered by infection, surgery, or stress.", "Avoid aspirin as it displaces thyroid hormone from binding proteins."]],
+      ["High-Yield Clinical", "Which clinical triad is characteristic of Addisonian (adrenal) crisis?", ["Hypertension, hypokalemia, hyperglycemia", "Severe hypotension, hyponatremia, hyperkalemia, and hypoglycemia", "Moon face, buffalo hump, striae", "Hyperthermia, tachycardia, exophthalmos"], 1, ["Deficiency of cortisol and aldosterone causes sodium/water loss, potassium retention, and refractory shock.", "Immediate IV Hydrocortisone and 0.9% Normal Saline with dextrose are life-saving."]],
+      ["High-Yield Clinical", "Positive Kernig's sign and Brudzinski's sign with fever and photophobia are classic clinical indicators of:", ["Parkinson's disease", "Bacterial meningitis", "Myasthenia gravis", "Bell's palsy"], 1, ["Meningeal irritation causes reflex hip/knee flexion when the neck is flexed (Brudzinski) and pain on knee extension (Kernig).", "Initiate droplet precautions and prompt IV antibiotics."]],
+      ["High-Yield Clinical", "Cushing's Triad—a late sign of severely increased Intracranial Pressure (ICP)—consists of:", ["Hypotension, tachycardia, tachypnea", "Systolic hypertension with widening pulse pressure, bradycardia, irregular respirations", "Fever, nuchal rigidity, photophobia", "Hypotension, JVD, muffled heart sounds"], 1, ["Cushing's triad signals brainstem compression and impending herniation.", "Maintain HOB at 30° with neutral head alignment to promote venous drainage."]],
+      ["High-Yield Clinical", "Continuous seizure activity lasting more than 5 minutes without regaining consciousness is termed:", ["Absence seizure", "Status epilepticus", "Todd's paralysis", "Myoclonic jerk"], 1, ["Status epilepticus causes rapid neuronal hypoxia and metabolic acidosis.", "First-line emergency treatment is IV Lorazepam or Diazepam."]],
+      ["High-Yield Clinical", "Pink, frothy sputum, severe orthopnea, and bilateral crackles in left-sided heart failure indicate:", ["Cor pulmonale", "Acute pulmonary edema", "Cardiac tamponade", "Pericarditis"], 1, ["Left ventricular failure backs fluid into the pulmonary capillaries and alveoli.", "Place in High Fowler's position, give oxygen, and administer IV Furosemide and Morphine."]],
+      ["High-Yield Clinical", "Sudden pleuritic chest pain, dyspnea, tachycardia, and SpO2 85% in a patient with leg DVT strongly suggest:", ["Acute bronchitis", "Pulmonary embolism (PE)", "Pneumoconiosis", "Stable angina"], 1, ["A dislodged venous thrombus obstructs the pulmonary arterial bed, impairing gas exchange.", "CT pulmonary angiography is the diagnostic test of choice."]],
+      ["High-Yield Clinical", "Black, tarry, foul-smelling stools (melena) typically indicate bleeding from which site?", ["Rectum or anal canal", "Upper gastrointestinal tract (esophagus, stomach, duodenum)", "Sigmoid colon", "Descending colon"], 1, ["Gastric acid and intestinal enzymes digest hemoglobin into hematin, turning stools black and tarry.", "Bright red blood per rectum (hematochezia) usually indicates lower GI bleeding."]],
+      ["High-Yield Clinical", "A rigid, board-like abdomen with rebound tenderness and absent bowel sounds is the classic sign of:", ["Irritable bowel syndrome", "Acute peritonitis", "Simple constipation", "Gastritis"], 1, ["Peritoneal inflammation from perforation (e.g., ruptured appendix or ulcer) causes involuntary abdominal guarding.", "Keep NPO, start IV fluids/antibiotics, and prepare for emergency surgery."]],
+      ["High-Yield Clinical", "Which complication of packed RBC transfusion presents with fever, chills, low back pain, and hemoglobinuria within 15 minutes?", ["Circulatory overload (TACO)", "Acute hemolytic transfusion reaction (ABO incompatibility)", "Mild allergic urticaria", "Iron overload"], 1, ["Recipient antibodies destroy donor RBCs intravascularly, releasing free hemoglobin that damages kidneys.", "Stop the transfusion immediately and maintain IV access with fresh 0.9% NS tubing."]],
+      ["High-Yield Clinical", "Which first-line medication reverses bronchospasm and hypotension in severe anaphylactic shock?", ["Oral Cetirizine", "Intramuscular Epinephrine (1:1000)", "IV Ranitidine", "Subcutaneous Heparin"], 1, ["Epinephrine stimulates alpha-1 (vasoconstriction) and beta-2 (bronchodilation) receptors immediately.", "Administer IM into the anterolateral thigh (vastus lateralis)."]],
+      ["High-Yield Clinical", "Sudden severe eye pain, colored halos around lights, nausea, and a stony-hard eyeball indicate:", ["Senile cataract", "Acute angle-closure glaucoma", "Retinal detachment", "Dry eye syndrome"], 1, ["Blocked aqueous humor outflow causes a rapid spike in intraocular pressure (IOP) risking permanent optic nerve damage.", "Cataract, by contrast, causes painless, gradual visual blurring."]],
+
+      // Q26-Q50: Statement-Based
+      ["Statement-Based", "Statement I: Warfarin therapy is monitored using PT/INR.\nStatement II: Unfractionated Heparin therapy is monitored using aPTT.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["Warfarin inhibits Vitamin K-dependent clotting factors (monitored via PT/INR, target 2–3).", "Unfractionated Heparin potentiates Antithrombin III (monitored via aPTT, target 1.5–2.5× control)."]],
+      ["Statement-Based", "Which statement by a patient on oral Warfarin indicates a NEED for further teaching?", ["I will use a soft toothbrush and electric razor.", "I will eat large servings of spinach and kale daily to stay healthy.", "I will report black tarry stools or pink urine promptly.", "I will get my INR checked as scheduled."], 1, ["Sudden increases in Vitamin K-rich leafy greens antagonize Warfarin and drop the INR.", "Patients should maintain a consistent daily intake of Vitamin K."]],
+      ["Statement-Based", "Statement I: Sublingual Nitroglycerin should be swallowed whole with water.\nStatement II: Nitroglycerin tablets should be stored in their original dark glass bottle.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 2, ["Sublingual Nitroglycerin must dissolve under the tongue to bypass hepatic first-pass metabolism.", "Light and moisture degrade nitroglycerin, so it must stay in its dark, tightly capped glass bottle."]],
+      ["Statement-Based", "Which statement by a COPD patient demonstrates CORRECT understanding of pursed-lip breathing?", ["I will inhale through my nose and exhale slowly through pursed lips twice as long.", "I will inhale and exhale rapidly through my mouth.", "I will hold my breath for 20 seconds after every inhalation.", "I should only use this technique while lying flat."], 0, ["Pursed-lip breathing creates positive end-expiratory pressure that prevents small airway collapse.", "Prolonged exhalation reduces air trapping and CO2 retention."]],
+      ["Statement-Based", "Statement I: Regular insulin is the only insulin routinely given intravenously in DKA.\nStatement II: Insulin Glargine (Lantus) should be mixed with Regular insulin in the same syringe.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 1, ["Regular insulin is clear and IV-compatible for DKA management.", "Insulin Glargine has an acidic pH and must NEVER be mixed with any other insulin."]],
+      ["Statement-Based", "Which statement by a patient taking Digoxin shows EFFECTIVE discharge teaching?", ["I will check my pulse for 1 full minute and hold the dose if it is below 60 bpm.", "If I see yellow halos around lights, I will take an extra tablet.", "I will avoid bananas and oranges while taking furosemide and digoxin.", "I can stop digoxin once my ankle swelling resolves."], 0, ["Holding Digoxin when apical/radial pulse is <60 bpm prevents severe bradycardia.", "Yellow-green halos and hypokalemia are classic triggers/signs of Digoxin toxicity."]],
+      ["Statement-Based", "Statement I: Blood pressure and venipuncture are strictly avoided on an arm with a hemodialysis AV fistula.\nStatement II: A palpable thrill and audible bruit confirm AV fistula patency.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["Constricting or puncturing the fistula arm risks thrombosis and loss of dialysis access.", "Absence of thrill or bruit is an emergency indicating fistula clotting."]],
+      ["Statement-Based", "Which statement by a patient with a new descending colostomy requires FURTHER teaching?", ["A healthy stoma should be pink to beefy red and moist.", "I will empty the pouch when it is one-third to one-half full.", "I will cut the skin barrier wafer 1 inch larger than my stoma.", "I will avoid gas-forming foods if odor or bloating bothers me."], 2, ["The wafer opening should be cut only 1/8 inch (2–3 mm) larger than the stoma.", "A 1-inch gap exposes peristomal skin to corrosive fecal enzymes."]],
+      ["Statement-Based", "Statement I: Long-term oral Prednisolone therapy must be tapered gradually.\nStatement II: Abrupt steroid withdrawal can precipitate acute adrenal crisis.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["Exogenous corticosteroids suppress the hypothalamic-pituitary-adrenal (HPA) axis.", "Gradual tapering allows the adrenal cortex to resume endogenous cortisol production."]],
+      ["Statement-Based", "Which statement by a patient on anti-TB therapy (RIPE) indicates CORRECT understanding?", ["I will take Vitamin B6 (Pyridoxine) with Isoniazid to prevent peripheral neuropathy.", "If my urine turns orange-red, I will stop Rifampicin immediately.", "I can stop all TB medicines once my cough stops after 2 weeks.", "I can drink alcohol daily while on these medications."], 0, ["Isoniazid depletes Vitamin B6, causing tingling/numbness unless Pyridoxine is supplemented.", "Orange-red body fluids from Rifampicin are harmless and expected."]],
+      ["Statement-Based", "Statement I: Pain in duodenal ulcer typically improves after eating.\nStatement II: Pain in gastric ulcer typically worsens shortly after eating.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["In duodenal ulcer, food temporarily buffers gastric acid, relieving pain for 2–3 hours.", "In gastric ulcer, food stimulates acid secretion directly over the ulcer, worsening pain within 30–60 minutes."]],
+      ["Statement-Based", "Which statement by a patient after posterior total hip replacement indicates CORRECT understanding of precautions?", ["I will use an elevated toilet seat and avoid flexing my hip beyond 90 degrees.", "I will cross my legs at the knees whenever sitting.", "I will bend down to tie my shoes every morning.", "I will sleep on my operative side without an abduction pillow."], 0, ["Avoiding hip flexion >90°, adduction (crossing legs), and internal rotation prevents posterior hip dislocation.", "An abduction pillow between the legs maintains proper alignment."]],
+      ["Statement-Based", "Statement I: Intermittent claudication and cool, pale feet are classic features of Peripheral Arterial Disease (PAD).\nStatement II: Brownish hemosiderin staining and medial malleolar ulcers are typical of Chronic Venous Insufficiency.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["PAD causes arterial ischemia with diminished pulses and pain on walking.", "Venous insufficiency causes venous pooling, edema, brown pigmentation, and medial ankle ulcers."]],
+      ["Statement-Based", "Which statement by a neutropenic chemotherapy patient (ANC < 500/mm³) indicates a NEED for further teaching?", ["I will wash my hands frequently and avoid crowds.", "I will report any temperature of 38.0°C (100.4°F) or higher immediately.", "I will keep fresh flowers in my room and eat raw salads daily.", "I will avoid rectal thermometers and enemas."], 2, ["Fresh flowers/standing water and raw unpeeled produce harbor bacteria (like Pseudomonas) that cause fatal sepsis.", "Neutropenic patients require a low-microbial (cooked) diet and strict infection precautions."]],
+      ["Statement-Based", "Statement I: Oral Ferrous Sulfate is best absorbed when taken with Vitamin C (orange juice).\nStatement II: Dark green or black stools during oral iron therapy indicate GI bleeding and require stopping the drug.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 1, ["Vitamin C enhances iron absorption while milk and antacids inhibit it.", "Dark green/black stools are a harmless, expected effect of unabsorbed iron."]],
+      ["Statement-Based", "Which statement by a patient with a permanent pacemaker requires IMMEDIATE correction?", ["I will check my pulse daily and carry my pacemaker ID card.", "I can undergo any standard MRI scan without telling the technician.", "I will avoid raising my affected arm above shoulder level initially.", "I will hold my mobile phone to the opposite ear."], 1, ["Standard MRI magnetic fields can disrupt or heat pacemaker leads.", "Patients must always inform staff and confirm if their device is MRI-conditional."]],
+      ["Statement-Based", "Statement I: Salbutamol is a short-acting beta-2 agonist used as a rescue inhaler.\nStatement II: Patients using inhaled corticosteroids (e.g., Budesonide) must rinse their mouth after each use.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["Salbutamol provides rapid bronchodilation during acute bronchospasm.", "Rinsing the mouth after inhaled steroids prevents oral candidiasis (thrush)."]],
+      ["Statement-Based", "Which statement by a patient with GERD indicates EFFECTIVE lifestyle modification?", ["I will elevate the head of my bed 6–8 inches and avoid eating 3 hours before bedtime.", "I will lie flat immediately after dinner.", "I will drink peppermint tea and coffee after every meal.", "I will wear tight belts to support my stomach."], 0, ["Gravity reduces nocturnal acid reflux when the head of bed is elevated.", "Peppermint, caffeine, tight clothing, and lying supine worsen LES relaxation."]],
+      ["Statement-Based", "Statement I: Phenytoin can cause gingival hyperplasia, requiring meticulous oral hygiene.\nStatement II: Phenytoin can be stopped abruptly once a patient is seizure-free for 1 month.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 1, ["Regular gentle brushing, flossing, and dental visits minimize Phenytoin-induced gum overgrowth.", "Abruptly stopping anticonvulsants can trigger life-threatening status epilepticus."]],
+      ["Statement-Based", "Which statement by a patient with chronic gout taking Allopurinol shows CORRECT understanding?", ["I will drink 2–3 liters of fluid daily and limit organ meats and alcohol.", "I will eat more liver, sardines, and red meat.", "I will take high-dose aspirin during acute gout attacks.", "Allopurinol cures acute joint pain within 30 minutes."], 0, ["High fluid intake prevents uric acid kidney stones and low-purine diet reduces flares.", "Allopurinol prevents chronic hyperuricemia; Colchicine or NSAIDs treat acute flares."]],
+      ["Statement-Based", "Statement I: Pyridostigmine in Myasthenia Gravis should be taken 30–60 minutes before meals.\nStatement II: Edrophonium (Tensilon) test differentiates Myasthenic crisis from Cholinergic crisis.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["Taking Pyridostigmine before meals maximizes swallowing strength and prevents aspiration.", "Temporary improvement after Edrophonium confirms Myasthenic crisis; worsening confirms Cholinergic crisis."]],
+      ["Statement-Based", "Which statement by a patient with a new plaster leg cast requires FURTHER teaching?", ["I will elevate my casted leg above heart level.", "I will wiggle my toes regularly to promote circulation.", "I will use a knitting needle to scratch inside the cast if it itches.", "I will report numbness, tingling, or foul odor immediately."], 2, ["Inserting objects inside a cast breaks the skin and causes severe undetected infection.", "A cool hair dryer on low setting may be used for itching."]],
+      ["Statement-Based", "Statement I: In Type 1 Diabetes, exercise should be avoided if blood glucose is >250 mg/dL with ketonuria.\nStatement II: Rotating insulin injection sites within the same anatomical region ensures consistent absorption.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["Exercising with hyperglycemia and ketones worsens ketoacidosis.", "Rotating within one region (e.g., abdomen) prevents lipodystrophy and maintains predictable absorption."]],
+      ["Statement-Based", "Which statement by a patient on home Peritoneal Dialysis requires IMMEDIATE medical reporting?", ["My drained dialysate effluent looks cloudy and I have abdominal tenderness.", "I warm the dialysate bag with a dry heating pad before infusing.", "I wear a mask and wash hands before connecting tubing.", "I weigh myself every morning before breakfast."], 0, ["Cloudy peritoneal effluent is the hallmark early sign of peritonitis.", "Prompt culture and intraperitoneal antibiotics are required to prevent sepsis."]],
+      ["Statement-Based", "Statement I: In Systemic Lupus Erythematosus (SLE), patients should use sunscreen and avoid prolonged UV exposure.\nStatement II: A butterfly (malar) rash across the cheeks and nose is a classic sign of SLE.\nSelect the correct option:", ["Both Statement I and Statement II are TRUE", "Statement I is TRUE, Statement II is FALSE", "Statement I is FALSE, Statement II is TRUE", "Both Statement I and Statement II are FALSE"], 0, ["UV light triggers photosensitive rashes and systemic SLE flares.", "The malar rash spares the nasolabial folds and is a hallmark cutaneous sign of SLE."]],
+
+      // Q51-Q75: Priority-Wise
+      ["Priority-Wise", "A post-thyroidectomy patient suddenly complains of throat tightness and develops inspiratory stridor. What is the PRIORITY nursing action?", ["Administer oral analgesics", "Assess airway patency, elevate HOB, give oxygen, and prepare for emergency intubation/tracheostomy", "Check serum calcium level first", "Document the finding and recheck in 30 minutes"], 1, ["Inspiratory stridor indicates acute airway obstruction from neck hematoma or laryngeal edema.", "Airway (A) always takes absolute #1 priority."]],
+      ["Priority-Wise", "A trauma patient has absent right breath sounds, tracheal deviation to the left, and BP 74/48 mmHg. What is the FIRST priority intervention?", ["Send for a portable chest X-ray", "Prepare for immediate needle decompression (2nd ICS, midclavicular line)", "Insert a Foley catheter", "Administer IV antibiotics"], 1, ["Tension pneumothorax is a clinical diagnosis requiring immediate needle thoracostomy before imaging.", "Decompression restores venous return and reverses obstructive shock."]],
+      ["Priority-Wise", "A patient's chest tube accidentally pulls completely out of the chest wall. What is the IMMEDIATE nursing action?", ["Reinsert the chest tube immediately", "Cover the site with a sterile occlusive gauze taped on three sides", "Leave the wound completely open", "Place the patient in prone position"], 1, ["A 3-sided occlusive dressing acts as a flutter valve, letting air escape while blocking air entry.", "This prevents conversion into a fatal tension pneumothorax."]],
+      ["Priority-Wise", "10 minutes into a packed RBC transfusion, the patient develops chills, fever, low back pain, and tachycardia. What is the FIRST nursing action?", ["Slow the transfusion rate", "Stop the transfusion immediately and keep the IV open with 0.9% NS using new tubing", "Administer IV Furosemide", "Send a urine sample while blood continues"], 1, ["Stopping the transfusion immediately halts further exposure to incompatible RBCs.", "Fresh NS tubing prevents flushing residual blood from the old tubing into the patient."]],
+      ["Priority-Wise", "A diabetic patient is found confused, diaphoretic, and unable to swallow safely, with blood glucose 36 mg/dL. What is the PRIORITY action?", ["Give 150 mL of orange juice orally", "Administer IV Dextrose 50% (D50W) or IM Glucagon", "Give 10 units of Regular insulin", "Recheck glucose in 15 minutes"], 1, ["Never give oral fluids to a confused/obtunded patient due to high aspiration risk.", "IV D50W rapidly restores cerebral glucose; IM Glucagon is used if IV access is unavailable."]],
+      ["Priority-Wise", "A patient with a T4 spinal cord injury develops BP 214/118 mmHg, pounding headache, and bradycardia. What is the FIRST nursing action?", ["Place the patient flat in Trendelenburg", "Sit the patient upright (High Fowler's) and check for a kinked Foley catheter or full bladder", "Administer IV normal saline bolus", "Check capillary blood glucose"], 1, ["Autonomic dysreflexia is a hypertensive emergency; sitting upright lowers BP immediately via orthostasis.", "Removing the trigger (usually bladder distension or fecal impaction) resolves the crisis."]],
+      ["Priority-Wise", "2 hours post-laparotomy, a patient's BP drops to 84/50 mmHg, HR is 130/min, and the dressing is soaked with bright red blood. What is the PRIORITY action?", ["Remove the surgical dressing completely", "Reinforce the dressing, place supine with legs elevated, increase IV fluids, and notify the surgeon stat", "Encourage oral fluid intake", "Recheck vitals in 30 minutes"], 1, ["Reinforcing (not removing) preserves existing clots while supine/leg elevation supports cerebral perfusion.", "Urgent fluid resuscitation and surgical intervention are required for post-op hemorrhage."]],
+      ["Priority-Wise", "During IV Doxorubicin (vesicant chemotherapy) infusion, the patient reports burning pain and swelling at the IV site. What is the FIRST action?", ["Flush the IV line with normal saline", "Stop the infusion immediately, leave the cannula in place to aspirate residual drug, and initiate extravasation protocol", "Increase the infusion rate", "Apply hot packs immediately"], 1, ["Stopping the infusion limits tissue necrosis from vesicant extravasation.", "Aspirating through the existing cannula removes residual drug before applying the specific antidote."]],
+      ["Priority-Wise", "A patient with heart failure suddenly develops severe dyspnea, SpO2 82%, and pink frothy sputum. What is the FIRST nursing action?", ["Lay the patient flat supine", "Place in High Fowler's with legs dangling and administer high-flow oxygen", "Encourage deep ambulation", "Give 500 mL IV normal saline bolus"], 1, ["High Fowler's with legs dangling reduces venous return (preload) to the congested lungs.", "High-flow oxygen immediately addresses severe hypoxemia while preparing IV Furosemide."]],
+      ["Priority-Wise", "A patient develops stridor, hives, and BP 72/44 mmHg after IV Penicillin. After stopping the infusion, what is the PRIORITY medication?", ["Oral Diphenhydramine", "IM Epinephrine (1:1000)", "IV Omeprazole", "Subcutaneous Insulin"], 1, ["IM Epinephrine is the immediate life-saving drug for anaphylaxis.", "Antihistamines and steroids are secondary adjuncts and never replace Epinephrine."]],
+      ["Priority-Wise", "A physician orders 40 mEq Potassium Chloride (KCl) IV push stat for serum K+ 2.8 mEq/L. What is the PRIORITY nursing action?", ["Administer over 2 minutes", "Hold the order and clarify with the physician—KCl must NEVER be given IV push", "Dilute in 10 mL NS and push slowly", "Administer intramuscularly"], 1, ["IV push KCl causes immediate fatal cardiac arrest.", "Potassium must always be diluted and infused via an infusion pump (typically <= 10 mEq/hr peripherally)."]],
+      ["Priority-Wise", "A ward patient suddenly starts having a generalized tonic-clonic seizure. What is the FIRST nursing action?", ["Insert a padded tongue blade into the mouth", "Turn the patient to a side-lying position and protect the head from injury", "Restrain the patient's limbs firmly", "Leave the bedside to call the doctor"], 1, ["Side-lying positioning maintains airway patency and drains oral secretions.", "Never force anything into the mouth or restrain convulsing limbs."]],
+      ["Priority-Wise", "While coughing, a post-op abdominal incision opens and bowel loops protrude onto the abdomen. What is the FIRST nursing action?", ["Gently push the bowel loops back inside", "Cover exposed viscera with sterile saline-moistened gauze and flex the patient's knees", "Apply a dry tight binder", "Give water to stop coughing"], 1, ["Never reinsert eviscerated organs; sterile saline gauze prevents tissue drying and necrosis.", "Flexing the knees reduces abdominal wall tension while notifying the surgeon stat."]],
+      ["Priority-Wise", "A patient rescued from a closed-space fire has singed nasal hairs, soot in the mouth, and hoarseness. What is the PRIORITY nursing concern?", ["Wound infection", "Inhalation injury and impending airway obstruction", "Nutritional deficit", "Body image disturbance"], 1, ["Thermal airway burns cause rapid mucosal edema that can occlude the trachea within hours.", "Prepare for early prophylactic endotracheal intubation."]],
+      ["Priority-Wise", "A patient on telemetry goes into Ventricular Fibrillation (VF) and is pulseless. What is the PRIORITY intervention?", ["Administer IV Amiodarone first", "Start high-quality CPR and perform immediate unsynchronized defibrillation", "Perform synchronized cardioversion", "Check serum potassium"], 1, ["VF is a shockable cardiac arrest rhythm where immediate defibrillation and CPR determine survival.", "Medications are given only after CPR and initial shocks."]],
+      ["Priority-Wise", "A patient with a central line suddenly gasps, develops chest pain, hypotension, and a 'mill-wheel' murmur. What is the PRIORITY position?", ["High Fowler's position", "Left lateral Trendelenburg (Durant's) position", "Right lateral position", "Prone position"], 1, ["Left lateral Trendelenburg traps the venous air embolus in the right atrium/ventricle apex.", "Clamp the catheter, give 100% oxygen, and notify the physician immediately."]],
+      ["Priority-Wise", "A patient with cirrhosis is vomiting bright red blood with BP 80/48 mmHg and HR 132/min. What is the PRIORITY intervention?", ["Establish two large-bore IV lines and begin isotonic crystalloid resuscitation", "Obtain a detailed dietary history", "Give oral antacids", "Insert a urinary catheter first"], 0, ["Restoring intravascular volume via two 16–18G IV cannulas prevents hypovolemic cardiac arrest.", "Type and crossmatch blood products simultaneously."]],
+      ["Priority-Wise", "24 hours after a femur fracture, a patient becomes acutely confused, hypoxic (SpO2 85%), and develops chest petechiae. What is the PRIORITY action?", ["Perform passive ROM on the fractured leg", "Administer high-flow oxygen and support ventilation", "Apply ice packs to the chest", "Give oral antihistamines"], 1, ["Fat Embolism Syndrome (FES) causes acute hypoxemia and neurological deterioration.", "Immediate oxygenation and respiratory support are the top priority."]],
+      ["Priority-Wise", "A CKD patient has serum K+ 7.2 mEq/L with peaked T waves and widened QRS. Which IV drug is given FIRST?", ["Oral Kayexalate", "IV 10% Calcium Gluconate", "IV Normal Saline", "IV Furosemide"], 1, ["IV Calcium Gluconate stabilizes the cardiac membrane within 1–3 minutes to prevent arrest.", "Insulin + Dextrose is then given to shift potassium intracellularly."]],
+      ["Priority-Wise", "A patient with suspected meningococcal meningitis arrives with fever, nuchal rigidity, and petechial rash. What is the PRIORITY infection-control action?", ["Standard precautions only", "Initiate Droplet Precautions immediately and administer IV antibiotics promptly", "Contact precautions only", "Wait 48 hours for culture results"], 1, ["Neisseria meningitidis spreads rapidly via respiratory droplets.", "Maintain droplet isolation until 24 hours after effective antibiotic therapy begins."]],
+      ["Priority-Wise", "A patient arrives in the ER with crushing substernal chest pain radiating to the left arm. What is the PRIORITY diagnostic test within 10 minutes?", ["Chest X-ray", "12-Lead ECG", "Serum lipid profile", "Echocardiogram"], 1, ["ACLS/AHA guidelines mandate a 12-lead ECG within 10 minutes of arrival to detect STEMI.", "Rapid identification enables timely PCI or fibrinolysis."]],
+      ["Priority-Wise", "A patient with a 2-day-old tracheostomy dislodges the entire tube and is in respiratory distress. What is the PRIORITY action?", ["Cover the stoma with tape", "Hold the stoma open with a sterile tracheal dilator/hemostat and ventilate while calling for help", "Force a smaller ET tube blindly", "Give oral bronchodilators"], 1, ["A fresh (<7 days) tracheostomy tract is immature and closes rapidly.", "Maintaining airway patency and oxygenation is the immediate life-saving priority."]],
+      ["Priority-Wise", "In a patient with Thyroid Storm and a temperature of 40.5°C, which antipyretic is CONTRAINDICATED?", ["Acetaminophen (Paracetamol)", "Aspirin (Salicylates)", "Cooling blanket", "Tepid sponging"], 1, ["Aspirin displaces thyroid hormone from binding proteins, increasing free T3/T4 and worsening the crisis.", "Use Paracetamol and physical cooling measures instead."]],
+      ["Priority-Wise", "Which of the following four ward patients should the nurse assess FIRST?", ["A stable COPD patient with SpO2 90% on 2L O2", "A patient with a femur fracture who suddenly develops restlessness and SpO2 86%", "A patient with osteoarthritis requesting analgesia", "A diabetic patient with pre-lunch glucose 164 mg/dL"], 1, ["Acute restlessness and hypoxemia in a long-bone fracture patient signal impending respiratory failure/FES.", "Breathing (B) instability takes priority over stable chronic conditions."]],
+      ["Priority-Wise", "A patient with severe head injury has an ICP of 28 mmHg. Which nursing action is the PRIORITY to reduce ICP?", ["Keep HOB elevated 30° with head and neck in neutral alignment", "Cluster all nursing procedures together at once", "Perform prolonged deep suctioning", "Place in Trendelenburg position"], 0, ["Neutral neck alignment with 30° HOB elevation facilitates cerebral venous outflow.", "Clustering care and prolonged suctioning spike ICP dangerously."]],
+
+      // Q76-Q100: Nursing Responsibility
+      ["Nursing Responsibility", "Which post-procedure nursing care helps prevent a spinal headache after a Lumbar Puncture (LP)?", ["Keep the patient flat (supine) for 4–8 hours and encourage oral/IV hydration", "Ambulate immediately after the procedure", "Place in High Fowler's position for 6 hours", "Restrict all fluids for 12 hours"], 0, ["Supine positioning minimizes CSF leakage from the dural puncture site.", "Adequate hydration promotes rapid CSF replenishment."]],
+      ["Nursing Responsibility", "What is the correct patient position during a bedside Thoracentesis?", ["Supine with arms at sides", "Sitting upright on the edge of the bed, leaning forward over a padded bedside table", "Prone with head turned right", "Left lateral Trendelenburg"], 1, ["Leaning forward widens the intercostal spaces and lowers the diaphragm.", "This provides safe pleural access and reduces the risk of lung puncture."]],
+      ["Nursing Responsibility", "What is the MOST important pre-procedure nursing responsibility immediately before an abdominal Paracentesis?", ["Have the patient void (empty the urinary bladder)", "Administer a soapsuds enema", "Keep NPO for 24 hours", "Shave the chest"], 0, ["An empty bladder sits low in the pelvis, preventing accidental bladder perforation by the trocar.", "Also obtain baseline weight and abdominal girth."]],
+      ["Nursing Responsibility", "Immediately following a percutaneous Liver Biopsy, how should the nurse position the patient?", ["Left lateral position for 2 hours", "Right lateral position with a small pillow under the puncture site for 2–4 hours", "High Fowler's position", "Prone position"], 1, ["Lying on the right side compresses the liver capsule against the chest wall.", "This provides natural tamponade to prevent post-biopsy hemorrhage."]],
+      ["Nursing Responsibility", "After a femoral artery Cardiac Catheterization, which nursing responsibility is MOST critical during the first 4–6 hours?", ["Keep the affected leg straight, monitor the groin for hematoma, and check distal pedal pulses", "Encourage frequent hip flexion", "Allow immediate ambulation", "Apply a warm compress to the groin"], 0, ["Keeping the extremity straight prevents arterial bleeding and pseudoaneurysm.", "Frequent neurovascular checks detect acute arterial thrombosis early."]],
+      ["Nursing Responsibility", "Immediately after a posterior iliac crest Bone Marrow Biopsy, what is the primary nursing responsibility?", ["Apply firm direct pressure to the puncture site for 5–10 minutes and monitor for bleeding", "Give a full dose of Heparin", "Keep the patient NPO for 12 hours", "Elevate the head to 90°"], 0, ["Patients undergoing bone marrow biopsy often have thrombocytopenia and high bleeding risk.", "Firm pressure and a pressure dressing ensure hemostasis."]],
+      ["Nursing Responsibility", "Before allowing a patient to eat or drink after an upper GI Endoscopy (EGD) with topical pharyngeal anesthesia, what MUST the nurse verify?", ["Presence of bowel sounds", "Return of the gag reflex", "Normal blood pressure", "Passage of flatus"], 1, ["Topical throat anesthetics abolish the gag reflex, creating a high risk of aspiration.", "Keep the patient NPO until the gag reflex fully returns."]],
+      ["Nursing Responsibility", "Which pre-dialysis nursing responsibility is essential before sending a patient for Hemodialysis?", ["Weigh the patient, check baseline vitals, assess AV fistula thrill/bruit, and hold antihypertensives as ordered", "Give all antihypertensive drugs right before dialysis", "Remove the AV fistula dressing", "Restrict food for 24 hours"], 0, ["Pre-dialysis weight determines ultrafiltration (fluid removal) targets.", "Holding antihypertensives prevents severe intradialytic hypotension."]],
+      ["Nursing Responsibility", "If a patient's Total Parenteral Nutrition (TPN) bag runs dry and the next bag is delayed, what is the nurse's responsibility?", ["Infuse 10% Dextrose in Water (D10W) at the same rate until the new TPN arrives", "Stop the infusion and flush with sterile water", "Infuse 0.9% Normal Saline only", "Give 50 units of insulin subcutaneously"], 0, ["Abruptly stopping high-dextrose TPN causes severe rebound hypoglycemia.", "Hanging D10W maintains blood glucose safely until the next TPN bag arrives."]],
+      ["Nursing Responsibility", "Which nursing practice is CORRECT when performing endotracheal or tracheostomy suctioning?", ["Pre-oxygenate with 100% O2, apply intermittent suction only while withdrawing, and limit each pass to 10–15 seconds", "Apply continuous suction while inserting for 25 seconds", "Rinse the sterile catheter in tap water", "Set wall suction to 250 mmHg"], 0, ["Pre-oxygenation and limiting passes to 10–15 seconds at 80–120 mmHg prevent hypoxemia and mucosal trauma.", "Always maintain sterile technique during airway suctioning."]],
+      ["Nursing Responsibility", "What is the gold-standard method to verify initial placement of a newly inserted Nasogastric (NG) tube before starting feeds?", ["Radiographic confirmation (Chest/Abdominal X-ray)", "Injecting 30 mL of air and auscultating the epigastrium", "Placing the tube end in water to check for bubbles", "Asking the patient if it feels comfortable"], 0, ["X-ray is the only 100% reliable method for confirming initial NG tube placement.", "Before subsequent feeds, check gastric aspirate pH (<= 5.5) and external tube length."]],
+      ["Nursing Responsibility", "To prevent Catheter-Associated Urinary Tract Infection (CAUTI), which nursing responsibility is ESSENTIAL?", ["Maintain a closed sterile drainage system and keep the collection bag below bladder level off the floor", "Disconnect tubing daily to irrigate with saline", "Place the bag on the patient's abdomen during transport", "Routinely change the Foley catheter every 48 hours"], 0, ["Breaking the closed system or elevating the bag causes retrograde urine flow and bacterial entry.", "Perform routine perineal hygiene with soap and water."]],
+      ["Nursing Responsibility", "When changing a Central Venous Catheter (CVC) dressing, what is the nurse's key responsibility?", ["Use strict surgical asepsis, clean with 2% chlorhexidine, and have the patient perform the Valsalva maneuver during cap changes", "Use clean non-sterile gloves", "Place the patient in High Fowler's during cap changes", "Apply antibiotic ointment routinely"], 0, ["Strict asepsis and chlorhexidine prevent CLABSI.", "Valsalva maneuver (or holding breath) increases intrathoracic pressure, preventing air embolism."]],
+      ["Nursing Responsibility", "When handling and administering IV Chemotherapy drugs, what is the nurse's mandatory safety responsibility?", ["Wear chemotherapy-tested double gloves, impervious gown, and dispose of waste in designated cytotoxic containers", "Use standard exam gloves and regular trash bins", "Prime IV tubing with the chemotherapy drug into the sink", "Pregnant nurses may mix chemotherapy without PPE"], 0, ["Cytotoxic agents are carcinogenic and teratogenic via skin contact or aerosol inhalation.", "Use closed-system transfer devices and designated cytotoxic spill kits."]],
+      ["Nursing Responsibility", "When caring for a patient with an internal Radiation Therapy implant (brachytherapy), what are the three core nursing safety principles?", ["Time (limit exposure), Distance (maximize distance), and Shielding (use lead apron)", "Heat, Cold, and Elevation", "Airborne, Droplet, and Contact", "Rest, Ice, and Compression"], 0, ["Organize care to minimize bedside time (<30 min/shift), stay at least 6 feet away when possible, and use lead shielding.", "Keep long-handled forceps and a lead container in the room in case the implant dislodges."]],
+      ["Nursing Responsibility", "What is the nurse's primary responsibility during the first 24 hours after a plaster cast is applied to an extremity?", ["Perform frequent neurovascular checks (5 Ps), elevate the limb, and handle the wet cast with palms of hands only", "Indent the wet cast with fingertips", "Cover the wet cast with a plastic blanket", "Keep the limb dependent below heart level"], 0, ["Using palms prevents pressure dents that cause skin necrosis under the cast.", "Frequent neurovascular checks detect compartment syndrome early."]],
+      ["Nursing Responsibility", "When caring for a patient in Skeletal Traction, which nursing responsibility is ESSENTIAL?", ["Ensure weights hang freely off the floor, maintain body alignment, and perform pin-site care", "Remove weights every 2 hours to rest the limb", "Rest weights on the bed frame during linen changes", "Decrease weight if the patient complains of mild soreness"], 0, ["Weights must hang freely at all times to maintain continuous bone alignment; never remove them without an order.", "Inspect pin sites regularly for redness, purulent drainage, or loosening."]],
+      ["Nursing Responsibility", "When is the BEST time for a nurse to schedule Chest Physiotherapy (postural drainage and percussion)?", ["Before meals or at least 2 hours after meals", "Immediately after a heavy lunch", "Right before bedtime with a full stomach", "During an active episode of hemoptysis"], 0, ["Performing chest physiotherapy on an empty stomach prevents nausea, vomiting, and aspiration.", "It is contraindicated in active hemoptysis or increased ICP."]],
+      ["Nursing Responsibility", "To prevent Ventilator-Associated Pneumonia (VAP) in an intubated ICU patient, which nursing bundle action is required?", ["Elevate HOB 30–45°, perform oral care with chlorhexidine, and assess daily readiness for extubation", "Keep the patient flat supine at all times", "Avoid all oral hygiene", "Change ventilator circuits every 12 hours"], 0, ["The evidence-based VAP bundle (HOB 30–45°, chlorhexidine oral care, daily sedation vacation, PUD/DVT prophylaxis) drastically lowers ICU pneumonia.", "Routine frequent circuit changes actually increase infection risk."]],
+      ["Nursing Responsibility", "Before drawing a radial Arterial Blood Gas (ABG) sample, what MUST the nurse perform?", ["Modified Allen's test to verify adequate ulnar collateral circulation", "Trousseau's test", "Babinski reflex test", "Romberg test"], 0, ["Allen's test confirms that the ulnar artery can perfuse the hand if the radial artery spasms or thromboses.", "After drawing the ABG, apply firm pressure to the radial site for at least 5 minutes (10–15 min if on anticoagulants)."]],
+      ["Nursing Responsibility", "While assessing a water-seal chest drainage unit, the nurse notes continuous vigorous bubbling in the WATER-SEAL chamber. What does this indicate?", ["An air leak in the drainage system or patient's pleural space", "Normal functioning of the system", "Complete lung re-expansion", "A blocked tube"], 0, ["Intermittent bubbling on expiration/coughing is normal in pneumothorax, but continuous vigorous bubbling signals an air leak.", "Check all tubing connections systematically without clamping the tube unnecessarily."]],
+      ["Nursing Responsibility", "What is the MOST important safety instruction for a patient and family using a Patient-Controlled Analgesia (PCA) pump?", ["ONLY the patient should press the PCA demand button to prevent opioid overdose", "Family members should press the button while the patient sleeps", "Press the button continuously to bypass the lockout interval", "Respiratory rate does not need monitoring"], 0, ["PCA safety relies on the patient being awake enough to self-administer.", "'PCA by proxy' (family pressing the button) can cause fatal respiratory depression."]],
+      ["Nursing Responsibility", "Immediately before delivering a shock during manual defibrillation, what is the nurse's critical safety responsibility?", ["Loudly announce 'All Clear' and visually verify that no one is touching the patient or bed", "Place oxygen tubing directly over the chest", "Apply alcohol swabs to the pads", "Turn off the ECG monitor"], 0, ["Verbal and visual clearance prevents accidental electrocution of staff.", "Remove free-flowing oxygen sources to prevent electrical fire."]],
+      ["Nursing Responsibility", "A patient with bleeding esophageal varices has a Sengstaken-Blakemore tube in place. What essential item MUST be kept at the bedside at all times?", ["A pair of heavy scissors", "An extra Foley catheter", "A reflex hammer", "A tongue depressor"], 0, ["If the gastric balloon ruptures or migrates upward, it can acutely obstruct the trachea.", "Bedside scissors allow immediate cutting of the tube to deflate balloons and save the airway."]],
+      ["Nursing Responsibility", "Which hand hygiene method is MANDATORY after caring for a patient with Clostridioides difficile (C. diff) diarrhea?", ["Washing hands thoroughly with soap and running water", "Alcohol-based hand rub for 15 seconds", "Wiping hands with chlorhexidine wipes only", "Gloves alone eliminate the need for hand hygiene"], 0, ["Alcohol-based sanitizers do NOT destroy C. diff spores.", "Mechanical friction with soap and water is required to physically remove spores from the skin."]]
+    ];
+
+    const MSN_QUESTIONS = MSN_RAW_DATA.map((item) => ({
+      category: item[0],
+      question: item[1],
+      options: item[2],
+      correct: item[3],
+      rationale: item[4]
+    }));
+
+    function initMsnTest() {
+      const MSN_SHARE_URL = "https://nursingdada2026.github.io/nfl-website/#msn-test";
+      let msnIndex = 0;
+      let msnAnswers = new Array(MSN_QUESTIONS.length).fill(null);
+      let msnMarked = new Array(MSN_QUESTIONS.length).fill(false);
+      let msnTimeLeft = 90 * 60; // 90:00 minutes
+      let msnTimerId = null;
+      let msnSubmitted = false;
+      let toastTimeout = null;
+
+      const elStart = document.getElementById("msnStartScreen");
+      const elExam = document.getElementById("msnExamWrapper");
+      const elResult = document.getElementById("msnResultView");
+      const elTimer = document.getElementById("msnTimer");
+      const elTimerText = document.getElementById("msnTimerText");
+      const elQNum = document.getElementById("msnQNum");
+      const elQCat = document.getElementById("msnQCat");
+      const elQText = document.getElementById("msnQText");
+      const elOptions = document.getElementById("msnOptions");
+      const elPalette = document.getElementById("msnPalette");
+      const elToast = document.getElementById("msnToast");
+
+      const btnStart = document.getElementById("btnMsnStart");
+      const btnShareStart = document.getElementById("btnMsnShareStart");
+      const btnShareResult = document.getElementById("btnMsnShareResult");
+      const btnPrev = document.getElementById("btnMsnPrev");
+      const btnClear = document.getElementById("btnMsnClear");
+      const btnReview = document.getElementById("btnMsnReview");
+      const btnNext = document.getElementById("btnMsnNext");
+      const btnSubmit = document.getElementById("btnMsnSubmit");
+      const btnRetake = document.getElementById("btnMsnRetake");
+
+      const msnModal = document.getElementById("msnSubmitModal");
+      const closeMsnModalBtn = document.getElementById("closeMsnSubmitModalBtn");
+      const cancelMsnBtn = document.getElementById("cancelMsnSubmitBtn");
+      const confirmMsnBtn = document.getElementById("confirmMsnSubmitBtn");
+
+      function showMsnToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => elToast.classList.remove("show"), 2400);
+      }
+
+      function copyMsnLinkFallback() {
+        const ta = document.createElement("textarea");
+        ta.value = MSN_SHARE_URL;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showMsnToast("Link Copied!");
+        } catch (e) {
+          showMsnToast("Copy link: " + MSN_SHARE_URL);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function shareMsnTestLink() {
+        if (navigator.share) {
+          navigator.share({
+            title: "Medical-Surgical Nursing (MSN) — 100-Q Mega CBT Mock | NFL",
+            text: "Attempt this Free 100-Question MSN Mega CBT Mock Test (AIIMS NORCET & RRB Pattern) on Nursing First Live!",
+            url: MSN_SHARE_URL
+          }).catch(() => copyMsnLinkFallback());
+        } else {
+          copyMsnLinkFallback();
+        }
+      }
+
+      function updateMsnTimer() {
+        const mins = String(Math.floor(msnTimeLeft / 60)).padStart(2, "0");
+        const secs = String(msnTimeLeft % 60).padStart(2, "0");
+        elTimerText.textContent = `${mins}:${secs}`;
+        elTimer.classList.toggle("danger", msnTimeLeft <= 300);
+      }
+
+      function startMsnTimer() {
+        clearInterval(msnTimerId);
+        updateMsnTimer();
+        msnTimerId = setInterval(() => {
+          if (msnSubmitted) return;
+          msnTimeLeft--;
+          updateMsnTimer();
+          if (msnTimeLeft <= 0) {
+            clearInterval(msnTimerId);
+            finalizeMsnSubmission();
+          }
+        }, 1000);
+      }
+
+      function renderMsnPalette() {
+        elPalette.innerHTML = "";
+        MSN_QUESTIONS.forEach((_, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "palette-btn";
+          if (msnMarked[i]) btn.classList.add("review");
+          else if (msnAnswers[i] !== null) btn.classList.add("answered");
+          if (i === msnIndex) btn.classList.add("current");
+          btn.textContent = String(i + 1);
+          btn.addEventListener("click", () => {
+            msnIndex = i;
+            renderMsnQuestion();
+          });
+          elPalette.appendChild(btn);
+        });
+      }
+
+      function renderMsnQuestion() {
+        const q = MSN_QUESTIONS[msnIndex];
+        elQNum.textContent = `Question ${msnIndex + 1} of ${MSN_QUESTIONS.length}`;
+        elQCat.textContent = q.category;
+        elQText.textContent = q.question;
+
+        elOptions.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (msnAnswers[msnIndex] === idx ? " selected" : "");
+          btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => {
+            msnAnswers[msnIndex] = idx;
+            renderMsnQuestion();
+          });
+          elOptions.appendChild(btn);
+        });
+
+        btnPrev.disabled = msnIndex === 0;
+        btnReview.classList.toggle("marked", msnMarked[msnIndex]);
+        btnReview.textContent = msnMarked[msnIndex] ? "Unmark Review" : "Mark for Review";
+        btnNext.textContent = msnIndex === MSN_QUESTIONS.length - 1 ? "Save" : "Save & Next";
+        renderMsnPalette();
+      }
+
+      function openMsnSubmitModal() {
+        const attempted = msnAnswers.filter((a) => a !== null).length;
+        const unattempted = MSN_QUESTIONS.length - attempted;
+        const marked = msnMarked.filter(Boolean).length;
+
+        document.getElementById("msnSumAttempted").textContent = String(attempted);
+        document.getElementById("msnSumUnattempted").textContent = String(unattempted);
+        document.getElementById("msnSumMarked").textContent = String(marked);
+        msnModal.classList.add("open");
+      }
+
+      function closeMsnSubmitModal() {
+        msnModal.classList.remove("open");
+      }
+
+      function renderMsnReviewList(filter) {
+        document.querySelectorAll("#msnReviewFilterTabs .filter-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.getAttribute("data-filter") === filter);
+        });
+
+        const list = document.getElementById("msnResRationaleList");
+        list.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        let shownCount = 0;
+
+        MSN_QUESTIONS.forEach((q, i) => {
+          const userAns = msnAnswers[i];
+          const status = userAns === null ? "skipped" : (userAns === q.correct ? "correct" : "wrong");
+          if (filter !== "all" && status !== filter) return;
+          shownCount++;
+
+          let statusClass = "status-skipped";
+          let statusText = "Skipped (0)";
+          if (status === "correct") {
+            statusClass = "status-correct";
+            statusText = "Correct (+1.00)";
+          } else if (status === "wrong") {
+            statusClass = "status-wrong";
+            statusText = `Wrong (-0.33) • Your Answer: (${letters[userAns]})`;
+          }
+
+          const card = document.createElement("div");
+          card.className = "rationale-card";
+          card.innerHTML = `
+            <span class="rationale-status ${statusClass}">${statusText}</span>
+            <div class="rationale-q" style="white-space:pre-line;">Q${i + 1}. [${q.category}] ${q.question}</div>
+            <div class="rationale-ans">Correct Answer: (${letters[q.correct]}) ${q.options[q.correct]}</div>
+            <div class="rationale-box">
+              <div class="rationale-box-title">Clinical Rationale</div>
+              <ul class="rationale-points">
+                ${q.rationale.map((pt) => `<li>${pt}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        if (shownCount === 0) {
+          list.innerHTML = `<div class="rationale-card" style="text-align:center;color:#64748b;font-weight:600;">No questions in this category.</div>`;
+        }
+      }
+
+      function finalizeMsnSubmission() {
+        if (msnSubmitted) return;
+        msnSubmitted = true;
+        clearInterval(msnTimerId);
+        closeMsnSubmitModal();
+
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+
+        MSN_QUESTIONS.forEach((q, i) => {
+          if (msnAnswers[i] === null) skipped++;
+          else if (msnAnswers[i] === q.correct) correct++;
+          else wrong++;
+        });
+
+        const rawScore = correct * 1.0 - wrong * 0.33;
+        const totalScore = Math.max(0, rawScore);
+        const attempted = correct + wrong;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+        document.getElementById("msnResTotalScore").textContent = `${totalScore.toFixed(2)} / ${MSN_QUESTIONS.length}.00`;
+        document.getElementById("msnResCorrect").textContent = String(correct);
+        document.getElementById("msnResWrong").textContent = String(wrong);
+        document.getElementById("msnResSkipped").textContent = String(skipped);
+        document.getElementById("msnResAccuracy").textContent = `${accuracy}%`;
+
+        const tabs = document.querySelectorAll("#msnReviewFilterTabs .filter-tab");
+        tabs[0].textContent = `All (${MSN_QUESTIONS.length})`;
+        tabs[1].textContent = `Correct (${correct})`;
+        tabs[2].textContent = `Wrong (${wrong})`;
+        tabs[3].textContent = `Skipped (${skipped})`;
+
+        renderMsnReviewList("all");
+
+        elExam.classList.remove("active");
+        elResult.classList.add("active");
+        document.getElementById("msn-test").scrollIntoView({ behavior: "smooth" });
+      }
+
+      btnStart.addEventListener("click", () => {
+        msnIndex = 0;
+        msnAnswers = new Array(MSN_QUESTIONS.length).fill(null);
+        msnMarked = new Array(MSN_QUESTIONS.length).fill(false);
+        msnTimeLeft = 90 * 60;
+        msnSubmitted = false;
+
+        elStart.style.display = "none";
+        elResult.classList.remove("active");
+        elExam.classList.add("active");
+        renderMsnQuestion();
+        startMsnTimer();
+      });
+
+      btnShareStart.addEventListener("click", shareMsnTestLink);
+      btnShareResult.addEventListener("click", shareMsnTestLink);
+
+      btnPrev.addEventListener("click", () => {
+        if (msnIndex > 0) {
+          msnIndex--;
+          renderMsnQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", () => {
+        msnAnswers[msnIndex] = null;
+        renderMsnQuestion();
+      });
+
+      btnReview.addEventListener("click", () => {
+        msnMarked[msnIndex] = !msnMarked[msnIndex];
+        renderMsnQuestion();
+      });
+
+      btnNext.addEventListener("click", () => {
+        if (msnIndex < MSN_QUESTIONS.length - 1) {
+          msnIndex++;
+          renderMsnQuestion();
+        }
+      });
+
+      btnSubmit.addEventListener("click", openMsnSubmitModal);
+      closeMsnModalBtn.addEventListener("click", closeMsnSubmitModal);
+      cancelMsnBtn.addEventListener("click", closeMsnSubmitModal);
+      confirmMsnBtn.addEventListener("click", finalizeMsnSubmission);
+      msnModal.addEventListener("click", (e) => {
+        if (e.target === msnModal) closeMsnSubmitModal();
+      });
+
+      document.querySelectorAll("#msnReviewFilterTabs .filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          renderMsnReviewList(tab.getAttribute("data-filter"));
+        });
+      });
+
+      btnRetake.addEventListener("click", () => {
+        clearInterval(msnTimerId);
+        msnSubmitted = false;
+        elResult.classList.remove("active");
+        elExam.classList.remove("active");
+        elStart.style.display = "block";
+        document.getElementById("msn-test").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    /* ===========================================================
        6. INITIALIZE APPLICATION
     =========================================================== */
     document.addEventListener("DOMContentLoaded", () => {
@@ -2688,6 +3431,7 @@
       initUIControls();
       initCarousel();
       initCbtDemo();
+      initMsnTest();
       document.getElementById("footerYear").textContent = String(new Date().getFullYear());
     });
   </script>
