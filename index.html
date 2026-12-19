@@ -3435,5 +3435,127 @@
       document.getElementById("footerYear").textContent = String(new Date().getFullYear());
     });
   </script>
+
+  <!-- =========================================================
+       7. LIVE ADMIN.HTML CONNECTOR (SUPABASE SYNC)
+  ========================================================== -->
+  <script id="nflAdminWebsiteSync">
+    (function () {
+      'use strict';
+      var SUPA_URL = 'https://zsicnozosylekooinzom.supabase.co';
+      var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaWNub3pvc3lsZWtvb2luem9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3MTc5ODksImV4cCI6MjEwNTI5Mzk4OX0.Rz18VZeGMMpcvSAORz-x30v4YDSk8kxpZBM8nphZ-IQ';
+      var CACHE_KEY = 'nfl_website_live_cfg_v2';
+      var CACHE_TTL = 180000; // 3 minutes cache
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function applyWebsiteConfig(wc, apkFallback) {
+        if (!wc || typeof wc !== 'object') wc = {};
+        var defaultApk = (typeof NFL_CONFIG !== 'undefined' && NFL_CONFIG.apkUrl) ? NFL_CONFIG.apkUrl : '';
+        var apkUrl = (wc.apkUrl && /^https?:\/\//i.test(wc.apkUrl)) ? wc.apkUrl : (apkFallback && /^https?:\/\//i.test(apkFallback) ? apkFallback : defaultApk);
+
+        // 1. Live-update Download Android APK button URL
+        if (apkUrl) {
+          if (typeof NFL_CONFIG !== 'undefined') NFL_CONFIG.apkUrl = apkUrl;
+          document.querySelectorAll('[data-config-href="apkUrl"]').forEach(function (el) {
+            el.setAttribute('href', apkUrl);
+          });
+        }
+
+        // 2. Top Live Announcement Bar (above sticky header)
+        var oldBar = document.getElementById('nflLiveTopBanner');
+        if (oldBar) oldBar.remove();
+        if (wc.bannerOn && wc.bannerText) {
+          var bar = document.createElement('div');
+          bar.id = 'nflLiveTopBanner';
+          bar.style.cssText = 'background:linear-gradient(90deg,#071326,#13315c,#071326);color:#fbbf24;text-align:center;padding:9px 14px;font-size:13px;font-weight:800;border-bottom:1.5px solid rgba(251,191,36,0.55);letter-spacing:0.1px;';
+          bar.textContent = wc.bannerText;
+          document.body.insertBefore(bar, document.body.firstChild);
+        }
+
+        // 3. Smart Shared Test / Notes Banner (?t=... or ?subject=... or ?exam=...)
+        var qs = new URLSearchParams(window.location.search || '');
+        var hasShared = !!(qs.get('t') || qs.get('subject') || qs.get('exam') || qs.get('note') || qs.get('go'));
+        var oldSh = document.getElementById('nflSharedAppBanner');
+        if (oldSh) oldSh.remove();
+        var mainEl = document.getElementById('home') || document.querySelector('main');
+        if (hasShared && mainEl) {
+          var shWrap = document.createElement('div');
+          shWrap.id = 'nflSharedAppBanner';
+          shWrap.style.cssText = 'background:#071326;padding:14px 16px 0;';
+          var shLabel = qs.get('t') ? '🎯 Shared AIIMS NORCET Test Ready inside NFL App!' : '📚 Shared Nursing Study Material Ready inside NFL App!';
+          shWrap.innerHTML =
+            '<div style="max-width:1088px;margin:0 auto;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0d254c,#1e3a8a);color:#fff;border:1.5px solid #fbbf24;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,0.32);">' +
+              '<div style="font-size:16px;font-weight:800;color:#fde68a;">' + shLabel + '</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin:6px 0 12px;">Download the official Nursing First Live (NFL) Android App below to attempt this test, check All-India Rank &amp; read full clinical rationales.</div>' +
+              (apkUrl ? '<a href="' + esc(apkUrl) + '" download="Nursing-First-Live.apk" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(16,185,129,0.35);">⬇️ Download NFL Android App</a>' : '') +
+            '</div>';
+          mainEl.insertBefore(shWrap, mainEl.firstChild);
+        }
+
+        // 4. Optional Hero Title & Subtitle Override (Slide 1)
+        if (wc.heroTitle) {
+          var h1 = document.querySelector('.slide-1 .slide-title');
+          if (h1) h1.textContent = wc.heroTitle;
+        }
+        if (wc.heroSub) {
+          var p = document.querySelector('.slide-1 .slide-desc');
+          if (p) p.textContent = wc.heroSub;
+        }
+
+        // 5. Optional Live Exam Notice Card (from admin.html)
+        var oldNotice = document.getElementById('nflAdminNoticeBox');
+        if (oldNotice) oldNotice.remove();
+        if (wc.noticeOn && (wc.noticeTitle || wc.noticeBody) && mainEl) {
+          var nWrap = document.createElement('div');
+          nWrap.id = 'nflAdminNoticeBox';
+          nWrap.style.cssText = 'background:#071326;padding:12px 16px 0;';
+          nWrap.innerHTML =
+            '<div style="max-width:1088px;margin:0 auto;padding:14px 18px;border-radius:14px;background:#fefce8;border:1.5px solid #f59e0b;color:#0f172a;">' +
+              (wc.noticeTitle ? '<div style="font-weight:800;font-size:15px;color:#071326;margin-bottom:4px;">📢 ' + esc(wc.noticeTitle) + '</div>' : '') +
+              (wc.noticeBody ? '<div style="font-size:13.5px;color:#334155;line-height:1.5;white-space:pre-wrap;">' + esc(wc.noticeBody) + '</div>' : '') +
+            '</div>';
+          var refNode = document.getElementById('nflSharedAppBanner');
+          if (refNode && refNode.nextSibling) mainEl.insertBefore(nWrap, refNode.nextSibling);
+          else mainEl.insertBefore(nWrap, mainEl.firstChild);
+        }
+      }
+
+      function fetchLiveWebsiteCfg() {
+        try {
+          var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && cached.ts && (Date.now() - cached.ts) < CACHE_TTL) {
+            applyWebsiteConfig(cached.wc, cached.apk);
+            return;
+          }
+        } catch (e) {}
+
+        fetch(SUPA_URL + '/rest/v1/nfl_app_state?id=eq.main&select=payload', {
+          headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY }
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (rows) {
+            if (!Array.isArray(rows) || !rows[0] || !rows[0].payload) {
+              applyWebsiteConfig({}, '');
+              return;
+            }
+            var p = rows[0].payload;
+            var sc = p.siteContent || {};
+            var wc = sc.websiteCfg || {};
+            var apk = p.apkUrl || '';
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), wc: wc, apk: apk })); } catch (e) {}
+            applyWebsiteConfig(wc, apk);
+          })
+          .catch(function () { applyWebsiteConfig({}, ''); });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fetchLiveWebsiteCfg);
+      else fetchLiveWebsiteCfg();
+    })();
+  </script>
 </body>
 </html>
