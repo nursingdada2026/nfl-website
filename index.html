@@ -1557,6 +1557,59 @@
         font-size: 30px;
       }
     }
+      /* ===== NFL WEB UPGRADE: app feature showcase + test instruction gate ===== */
+    .nfl-new { background: linear-gradient(180deg, #071326 0%, #0d1f3c 100%); color: #e2e8f0; position: relative; overflow: hidden; }
+    .nfl-new::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 520px; height: 520px; background: radial-gradient(circle, rgba(0,198,255,.18), transparent 65%); pointer-events: none; }
+    .nfl-new .section-title { color: #fff; }
+    .nfl-new .nfl-sub { max-width: 640px; margin: 8px auto 0; color: #cbd5e1; font-size: 15.5px; line-height: 1.6; text-align: center; }
+    .nfl-cd-wrap { max-width: 560px; margin: 22px auto 6px; padding: 16px; border: 1.5px solid rgba(251,191,36,.55); border-radius: 18px; background: rgba(255,255,255,.05); text-align: center; }
+    .nfl-cd-label { font-size: 13px; font-weight: 700; color: #fde68a; letter-spacing: .4px; }
+    .nfl-cd { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+    .nfl-cd div { min-width: 70px; padding: 10px 6px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+    .nfl-cd b { display: block; font-size: 26px; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+    .nfl-cd span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #93c5fd; }
+    .nfl-ft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 26px; }
+    .nfl-ft { padding: 20px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); transition: transform .25s, border-color .25s, background .25s; }
+    .nfl-ft:hover { transform: translateY(-4px); border-color: rgba(0,198,255,.6); background: rgba(255,255,255,.09); }
+    .nfl-ft-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #00c6ff; background: rgba(0,198,255,.12); margin-bottom: 12px; }
+    .nfl-ft h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
+    .nfl-ft p { margin: 0; font-size: 14px; line-height: 1.55; color: #cbd5e1; }
+    .nfl-ft .tag { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #052e1b; background: #34d399; }
+    .nfl-sub-h { margin: 44px 0 4px; text-align: center; font-size: 22px; font-weight: 800; color: #fff; }
+    .nfl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 20px; counter-reset: st; }
+    .nfl-step { position: relative; padding: 18px 18px 18px 58px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); counter-increment: st; }
+    .nfl-step::before { content: counter(st); position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #071326; background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+    .nfl-step b { color: #fff; display: block; margin-bottom: 4px; }
+    .nfl-step span { color: #cbd5e1; font-size: 13.5px; line-height: 1.5; }
+    .nfl-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+    .nfl-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .nfl-reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .nfl-reveal { opacity: 1; transform: none; transition: none; } .nfl-ft:hover { transform: none; } }
+    /* test instruction gate */
+    #nflInstr { position: fixed; inset: 0; z-index: 100000; display: none; align-items: flex-start; justify-content: center; padding: 16px; overflow: auto; background: rgba(7,19,38,.82); backdrop-filter: blur(4px); }
+    #nflInstr.on { display: flex; animation: nflIn .3s ease; }
+    @keyframes nflIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .nfl-ip { width: 100%; max-width: 720px; margin: auto; background: #fff; color: #0f172a; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .nfl-ip-top { padding: 18px 20px; background: linear-gradient(135deg, #0d254c, #1e3a8a); color: #fff; }
+    .nfl-ip-top small { color: #fde68a; font-weight: 700; letter-spacing: .6px; }
+    .nfl-ip-top h2 { margin: 4px 0 0; font-size: 20px; line-height: 1.3; }
+    .nfl-ip-body { padding: 18px 20px; max-height: 62vh; overflow: auto; }
+    .nfl-ip-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .nfl-ip-facts div { padding: 10px; text-align: center; border-radius: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; }
+    .nfl-ip-facts b { display: block; font-size: 17px; }
+    .nfl-ip-facts span { font-size: 12px; color: #475569; }
+    .nfl-ip-body h4 { margin: 16px 0 6px; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; color: #1e3a8a; }
+    .nfl-ip-body ul { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6; color: #1e293b; }
+    .nfl-ip-body li { margin-bottom: 4px; }
+    .nfl-ip-leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
+    .nfl-ip-leg i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px; margin-right: 6px; }
+    .nfl-ip-foot { padding: 14px 20px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+    .nfl-ip-foot label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
+    .nfl-ip-foot input { width: 22px; height: 22px; margin-top: 1px; accent-color: #2563eb; flex: none; }
+    .nfl-ip-act { display: flex; gap: 10px; }
+    .nfl-ip-act button { flex: 1; min-height: 48px; border-radius: 12px; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; }
+    .nfl-ip-act button.go { background: linear-gradient(135deg, #059669, #10b981); border-color: #059669; color: #fff; }
+    .nfl-ip-act button.go:disabled { opacity: .45; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -1622,6 +1675,7 @@
         <a href="#demo-test">Demo Test</a>
         <a href="#msn-test">100-Q MSN Test</a>
         <a href="#features">Features</a>
+        <a href="#app-features">App Features</a>
       </nav>
     </div>
   </header>
@@ -1697,6 +1751,12 @@
         100-Q MSN Test
       </a>
       <a href="#features" class="drawer-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        App Features
+      </a>
+      <a href="#app-features" class="drawer-link">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
@@ -1804,7 +1864,7 @@
             Try Free Demo Test
           </a>
 
-          <a data-config-href="apkUrl" download="Nursing-First-Live.apk" class="btn-download">
+          <a href="https://github.com/nursingdada2026/nfl-app/releases/latest/download/NursingFirstLive.apk" data-config-href="apkUrl" download="NursingFirstLive.apk" class="btn-download">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
@@ -1826,9 +1886,10 @@
           </button>
           <div id="installTipBox" class="install-tip-box">
             <ol>
-              <li>Tap <strong>Download Android APK</strong> above to save <code>Nursing-First-Live.apk</code>.</li>
-              <li>Open the file and enable <em>Allow from this source</em> if Android asks.</li>
-              <li>Tap <strong>Install</strong> and launch the NFL App for full mock tests &amp; notes.</li>
+              <li>Tap <strong>Download Android APK</strong> above to save <code>NursingFirstLive.apk</code>. If you have an older NFL app, uninstall it first.</li>
+              <li>Open the file. If Android asks, allow installs from this source (Chrome or Files).</li>
+              <li>If Play Protect shows a warning, tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
+              <li>Tap <strong>Install</strong> and open the NFL App for full mock tests &amp; notes.</li>
             </ol>
           </div>
         </div>
@@ -2242,6 +2303,58 @@
     </section>
 
   </main>
+    <!-- =========================================================
+         NEW IN THE APP: FEATURES + TEST FLOW
+    ========================================================== -->
+    <section id="app-features" class="section-pad nfl-new">
+      <div class="container" style="position:relative;">
+        <div class="section-head nfl-reveal">
+          <span class="section-pill" style="background:rgba(251,191,36,.16);color:#fde68a;border-color:rgba(251,191,36,.45);">NEW IN THE NFL APP</span>
+          <h2 class="section-title">Your Complete Nursing Study Toolkit</h2>
+          <p class="nfl-sub">Built for AIIMS NORCET and Nursing Officer aspirants. Practise, revise and keep track of your preparation in one app.</p>
+        </div>
+
+        <div class="nfl-cd-wrap nfl-reveal">
+          <div class="nfl-cd-label">NORCET 12 · STAGE I · 10 APRIL 2027</div>
+          <div class="nfl-cd" id="nflWebCd" aria-live="off"></div>
+        </div>
+
+        <div class="nfl-ft-grid">
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>NORCET 12 Countdown</h3><p>See exactly how many days, hours and minutes are left. The study planner changes its advice as the exam comes closer.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l6 6"/></svg></div><h3>Drug Guide</h3><p>28 common drugs with class, use, nursing points and antidotes. Search in seconds before an exam or a ward shift.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16.5v.5"/></svg></div><h3>Emergency Protocols</h3><p>Step by step checklists for CPR, AED, choking, anaphylaxis, seizure, burns and snake bite. Tap each step as you learn it.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></div><h3>12 Clinical Calculators</h3><p>IV drip rate, dose by weight, GCS, APGAR, EDD, burn fluid, MAP and a simple ABG interpreter.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3>Study Planner</h3><p>Tick off 9 subjects topic by topic and see your syllabus progress. Get the right daily target for your phase of preparation.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M5 4h11l-2 4 2 4H5"/></svg></div><h3>Mistake Book</h3><p>Questions you got wrong are saved automatically so you can practise them again until you get them right.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg></div><h3>Ranks and Badges</h3><p>Earn XP, build a daily streak and move from Student Nurse up to Chief Nursing Officer. Unlock 10 badges on the way.</p></div>
+          <div class="nfl-ft nfl-reveal"><div class="nfl-ft-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Real App Experience</h3><p>Shared test links open straight inside the app. Works with saved data when your internet is slow.</p><span class="tag">Android</span></div>
+        </div>
+
+        <h3 class="nfl-sub-h nfl-reveal">Tests Inside the App</h3>
+        <p class="nfl-sub nfl-reveal">Exam style practice from your first question to your final rank.</p>
+        <div class="nfl-ft-grid">
+          <div class="nfl-ft nfl-reveal"><h3>🔴 Live Tests</h3><p>Attempt at the scheduled time with thousands of aspirants and see your rank after the result.</p></div>
+          <div class="nfl-ft nfl-reveal"><h3>📄 PYQ Tests</h3><p>Previous year questions arranged exam wise, with explanations for every answer.</p></div>
+          <div class="nfl-ft nfl-reveal"><h3>📘 Subject Tests</h3><p>Pick a subject such as MSN, OBG, Pharmacology or CHN and practise only that.</p></div>
+          <div class="nfl-ft nfl-reveal"><h3>🎯 Full Mock Tests</h3><p>100 questions, 90 minutes, +1 for correct and -0.33 for wrong, just like the real paper.</p></div>
+        </div>
+
+        <h3 class="nfl-sub-h nfl-reveal">How a Test Works</h3>
+        <div class="nfl-steps">
+          <div class="nfl-step nfl-reveal"><b>Start the test</b><span>Choose a test and tap Start.</span></div>
+          <div class="nfl-step nfl-reveal"><b>Read the instructions</b><span>Check the timer, marking scheme and question palette. Confirm to begin.</span></div>
+          <div class="nfl-step nfl-reveal"><b>Attempt with the palette</b><span>Jump between questions and mark doubtful ones for review.</span></div>
+          <div class="nfl-step nfl-reveal"><b>Get score and rationale</b><span>See your score, accuracy and the reason behind every answer.</span></div>
+        </div>
+
+        <div class="nfl-cta nfl-reveal">
+          <a href="https://github.com/nursingdada2026/nfl-app/releases/latest/download/NursingFirstLive.apk" data-config-href="apkUrl" download="NursingFirstLive.apk" class="btn-download">⬇️ Download Android APK</a>
+          <a href="#demo-test" class="btn-primary">Try Free Demo Test</a>
+        </div>
+      </div>
+    </section>
+
+
 
   <!-- =========================================================
        MINIMAL ROYAL NAVY FOOTER
@@ -2392,7 +2505,7 @@
        1. CENTRAL CONFIGURATION
     =========================================================== */
     const NFL_CONFIG = {
-      apkUrl: "https://github.com/nursingdada2026/NFL-Android-App/releases/download/v1.0.0/Nursing-First-Live.apk",
+      apkUrl: "https://github.com/nursingdada2026/nfl-app/releases/latest/download/NursingFirstLive.apk",
       youtubeUrl: "https://www.youtube.com/@Nursing_First_Live",
       telegramUrl: "https://t.me/NFL_NursingOfficer",
       instagramUrl: "https://www.instagram.com/nursing_first_live?fqnt=eXBudjZrdnllZ204"
@@ -3444,7 +3557,7 @@
       'use strict';
       var SUPA_URL = 'https://zsicnozosylekooinzom.supabase.co';
       var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaWNub3pvc3lsZWtvb2luem9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3MTc5ODksImV4cCI6MjEwNTI5Mzk4OX0.Rz18VZeGMMpcvSAORz-x30v4YDSk8kxpZBM8nphZ-IQ';
-      var CACHE_KEY = 'nfl_website_live_cfg_v2';
+      var CACHE_KEY = 'nfl_website_live_cfg_v3';
       var CACHE_TTL = 180000; // 3 minutes cache
 
       function esc(s) {
@@ -3457,6 +3570,7 @@
         if (!wc || typeof wc !== 'object') wc = {};
         var defaultApk = (typeof NFL_CONFIG !== 'undefined' && NFL_CONFIG.apkUrl) ? NFL_CONFIG.apkUrl : '';
         var apkUrl = (wc.apkUrl && /^https?:\/\//i.test(wc.apkUrl)) ? wc.apkUrl : (apkFallback && /^https?:\/\//i.test(apkFallback) ? apkFallback : defaultApk);
+        if (/NFL-Android-App|Nursing-First-Live\.apk/i.test(apkUrl)) apkUrl = defaultApk; /* old app link: use the current app */
 
         // 1. Live-update Download Android APK button URL
         if (apkUrl) {
@@ -3492,7 +3606,7 @@
             '<div style="max-width:1088px;margin:0 auto;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0d254c,#1e3a8a);color:#fff;border:1.5px solid #fbbf24;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,0.32);">' +
               '<div style="font-size:16px;font-weight:800;color:#fde68a;">' + shLabel + '</div>' +
               '<div style="font-size:13.5px;color:#e2e8f0;margin:6px 0 12px;">Download the official Nursing First Live (NFL) Android App below to attempt this test, check All-India Rank &amp; read full clinical rationales.</div>' +
-              (apkUrl ? '<a href="' + esc(apkUrl) + '" download="Nursing-First-Live.apk" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(16,185,129,0.35);">⬇️ Download NFL Android App</a>' : '') +
+              (apkUrl ? '<a href="' + esc(apkUrl) + '" download="NursingFirstLive.apk" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(16,185,129,0.35);">⬇️ Download NFL Android App</a>' : '') +
             '</div>';
           mainEl.insertBefore(shWrap, mainEl.firstChild);
         }
@@ -3556,6 +3670,59 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fetchLiveWebsiteCfg);
       else fetchLiveWebsiteCfg();
     })();
+  </script>
+  <script id="nflWebUpgrade">
+  (function () {
+    /* ---------- NORCET 12 countdown ---------- */
+    var EXAM = new Date('2027-04-10T00:00:00+05:30');
+    function p2(n) { return n < 10 ? '0' + n : '' + n; }
+    function tick() {
+      var el = document.getElementById('nflWebCd'); if (!el) return;
+      var ms = Math.max(0, EXAM - new Date());
+      var v = [[Math.floor(ms / 864e5), 'Days'], [p2(Math.floor(ms / 36e5) % 24), 'Hours'], [p2(Math.floor(ms / 6e4) % 60), 'Mins'], [p2(Math.floor(ms / 1e3) % 60), 'Secs']];
+      el.innerHTML = v.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    }
+    tick(); setInterval(tick, 1000);
+
+    /* ---------- reveal on scroll ---------- */
+    var items = document.querySelectorAll('.nfl-reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+      items.forEach(function (n, i) { n.style.transitionDelay = Math.min(i % 4, 3) * 80 + 'ms'; io.observe(n); });
+    } else { items.forEach(function (n) { n.classList.add('in'); }); }
+
+    /* ---------- test instruction gate (shown after Start is tapped) ---------- */
+    var ov = document.createElement('div'); ov.id = 'nflInstr'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'nflIpTitle');
+    document.body.appendChild(ov);
+    var pending = null;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function openGate(btn) {
+      pending = btn;
+      var scr = btn.closest('.cbt-start-screen'), title = scr && scr.querySelector('.start-title') ? scr.querySelector('.start-title').textContent : 'Mock Test';
+      var pv = scr ? scr.querySelectorAll('.start-pill-val') : [], q = pv[0] ? pv[0].textContent : '', t = pv[1] ? pv[1].textContent : '';
+      ov.innerHTML = '<div class="nfl-ip"><div class="nfl-ip-top"><small>BEFORE YOU BEGIN</small><h2 id="nflIpTitle">Test Instructions: ' + esc(title) + '</h2></div>' +
+        '<div class="nfl-ip-body"><div class="nfl-ip-facts"><div><b>' + esc(q) + '</b><span>Total</span></div><div><b>' + esc(t) + '</b><span>Time</span></div><div><b style="color:#059669">+1.00</b><span>Correct</span></div><div><b style="color:#dc2626">-0.33</b><span>Wrong</span></div></div>' +
+        '<h4>General</h4><ul><li>The timer starts the moment you tap <strong>Begin Test</strong> and keeps running.</li><li>The test is submitted automatically when the time ends.</li><li>Do not refresh the page or close this tab during the test.</li><li>Each question has one correct option. You can change your answer before you submit.</li></ul>' +
+        '<h4>Marking scheme</h4><ul><li>Correct answer: <strong>+1.00</strong></li><li>Wrong answer: <strong>-0.33</strong> (one third negative marking)</li><li>Not attempted: <strong>0</strong></li></ul>' +
+        '<h4>Question palette</h4><div class="nfl-ip-leg"><span><i style="background:#10b981"></i>Answered</span><span><i style="background:#8b5cf6"></i>Marked for review</span><span><i style="background:#fff;border:1.5px solid #cbd5e1"></i>Not visited</span></div>' +
+        '<ul style="margin-top:8px"><li>Tap any number in the palette to jump to that question.</li><li>Use <strong>Mark for Review</strong> for doubtful questions and come back to them later.</li></ul>' +
+        '<h4>Tips</h4><ul><li>Attempt the questions you know first.</li><li>Avoid blind guesses because wrong answers lose marks.</li><li>Keep the last few minutes for reviewing marked questions.</li><li>After submission you get your score and the rationale for every question.</li></ul></div>' +
+        '<div class="nfl-ip-foot"><label><input type="checkbox" id="nflIpOk"><span>I have read and understood the instructions.</span></label><div class="nfl-ip-act"><button type="button" id="nflIpBack">Go back</button><button type="button" class="go" id="nflIpGo" disabled>Begin Test</button></div></div></div>';
+      ov.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+      var ok = document.getElementById('nflIpOk'), go = document.getElementById('nflIpGo');
+      ok.onchange = function () { go.disabled = !ok.checked; };
+      document.getElementById('nflIpBack').onclick = closeGate;
+      go.onclick = function () { var b = pending; closeGate(); if (b) { b._nflOk = true; b.click(); } };
+      setTimeout(function () { ok.focus(); }, 50);
+    }
+    function closeGate() { ov.classList.remove('on'); ov.innerHTML = ''; document.documentElement.style.overflow = ''; }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('on')) closeGate(); });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#btnStartTest, #btnMsnStart') : null; if (!b) return;
+      if (b._nflOk) { b._nflOk = false; return; }
+      e.preventDefault(); e.stopImmediatePropagation(); openGate(b);
+    }, true);
+  })();
   </script>
 </body>
 </html>
