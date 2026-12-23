@@ -529,6 +529,29 @@
       transform: scale(0.98);
     }
 
+    .btn-apk {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.34);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-apk:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-apk:active {
+      transform: scale(0.98);
+    }
+
     /* Expandable Install Guide */
     .install-tip-wrap {
       margin-top: 12px;
@@ -1786,6 +1809,14 @@
         </svg>
         CBT Toolkit
       </a>
+      <a href="https://github.com/nursingdada2026/nfl-website/releases/latest/download/NursingFirstLive.apk" download="NursingFirstLive.apk" data-config-href="apkUrl" class="drawer-link" style="background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#34d399;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download Android App (APK)
+      </a>
       <button id="drawerPrivacyBtn" type="button" class="drawer-link">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -1885,6 +1916,15 @@
 
         <!-- Hero Primary Actions -->
         <div class="hero-actions">
+          <a href="https://github.com/nursingdada2026/nfl-website/releases/latest/download/NursingFirstLive.apk" download="NursingFirstLive.apk" data-config-href="apkUrl" class="btn-apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Android App (APK)
+          </a>
+
           <a href="#live-tests" class="btn-primary">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -2402,6 +2442,7 @@
         </div>
 
         <div class="nfl-cta nfl-reveal">
+          <a href="https://github.com/nursingdada2026/nfl-website/releases/latest/download/NursingFirstLive.apk" download="NursingFirstLive.apk" data-config-href="apkUrl" class="btn-apk">📲 Download Android App (APK)</a>
           <a href="#demo-test" class="btn-primary">Try Free Demo Test</a>
           <a href="#msn-test" class="btn-download">100-Q MSN Mega Test</a>
         </div>
@@ -2561,6 +2602,7 @@
        1. CENTRAL CONFIGURATION
     =========================================================== */
     const NFL_CONFIG = {
+      apkUrl: "https://github.com/nursingdada2026/nfl-website/releases/latest/download/NursingFirstLive.apk",
       youtubeUrl: "https://www.youtube.com/@Nursing_First_Live",
       telegramUrl: "https://t.me/NFL_NursingOfficer",
       whatsappUrl: "https://whatsapp.com/channel/0029VbEcIED05MUixTMzsA2s",
