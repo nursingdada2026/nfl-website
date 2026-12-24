@@ -1642,6 +1642,14 @@
     .nfl-ip-act button.go { background: linear-gradient(135deg, #059669, #10b981); border-color: #059669; color: #fff; }
     .nfl-ip-act button.go:disabled { opacity: .45; cursor: not-allowed; }
   </style>
+  <!-- Microsoft Clarity Analytics -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxtn7tccu7");
+  </script>
 </head>
 <body>
 
@@ -1971,9 +1979,21 @@
          DEMO CBT TEST SECTION (START SCREEN -> 20-Q EXAM -> REVIEW)
     ========================================================== -->
     <!-- =========================================================
+         NORCET 12 COUNTDOWN TIMER (ABOVE LIVE TESTS)
+    ========================================================== -->
+    <section id="norcet-countdown" style="padding: 22px 0 0;">
+      <div class="container">
+        <div class="nfl-cd-wrap" style="margin: 0 auto; max-width: 600px; background: linear-gradient(135deg, #071326 0%, #0d1f3c 100%); border: 1.5px solid rgba(251,191,36,0.6); box-shadow: 0 12px 28px rgba(7,19,38,0.16);">
+          <div class="nfl-cd-label">⏳ NORCET 12 · STAGE I · 10 APRIL 2027</div>
+          <div class="nfl-cd" id="nflTopCd" aria-live="off"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          LIVE ADMIN TESTS SECTION (SYNCED FROM ADMIN.HTML)
     ========================================================== -->
-    <section id="live-tests" class="section-pad" style="padding-bottom: 12px;">
+    <section id="live-tests" class="section-pad" style="padding-top: 26px; padding-bottom: 12px;">
       <div class="container">
         <div class="section-head">
           <span class="section-pill" style="background:rgba(239,68,68,0.12);color:#dc2626;border-color:rgba(239,68,68,0.3);">🔴 LIVE FROM ADMIN STUDIO</span>
@@ -2568,6 +2588,33 @@
   <div id="msnToast" class="msn-toast" role="status" aria-live="polite">Link Copied!</div>
 
   <!-- =========================================================
+       APK DOWNLOAD PERMISSION MODAL
+  ========================================================== -->
+  <div id="apkDownloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="apkModalTitle" style="font-size:16px;font-weight:800;">📲 Download Android App (APK)?</h3>
+        <button id="closeApkModalBtn" type="button" class="drawer-close-btn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="color:#0f172a;font-weight:600;">Kya aap <strong>NursingFirstLive.apk</strong> (Official Android App) download karna chahte hain?</p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:13px;color:#475569;line-height:1.55;">
+          <strong>Note:</strong> Download complete hone ke baad app install karne ke liye aapke Android phone mein <strong>"Install Unknown Apps"</strong> permission allow karni pad sakti hai.
+        </div>
+        <div class="modal-actions">
+          <button id="cancelApkDownloadBtn" type="button" class="btn-cbt btn-cbt-outline">Cancel</button>
+          <a id="confirmApkDownloadBtn" href="https://github.com/nursingdada2026/nfl-website/releases/latest/download/NursingFirstLive.apk" download="NursingFirstLive.apk" class="btn-cbt btn-cbt-submit" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Allow &amp; Download</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        PRIVACY POLICY MODAL
   ========================================================== -->
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
@@ -2646,6 +2693,34 @@
       });
 
       // APK install guide removed
+
+      // APK Download Permission Modal
+      const apkModal = document.getElementById("apkDownloadModal");
+      const closeApkModalBtn = document.getElementById("closeApkModalBtn");
+      const cancelApkDownloadBtn = document.getElementById("cancelApkDownloadBtn");
+      const confirmApkDownloadBtn = document.getElementById("confirmApkDownloadBtn");
+
+      const closeApkModal = () => apkModal.classList.remove("open");
+
+      document.querySelectorAll('[data-config-href="apkUrl"]').forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeDrawer();
+          if (confirmApkDownloadBtn) {
+            confirmApkDownloadBtn.setAttribute("href", btn.getAttribute("href") || NFL_CONFIG.apkUrl);
+          }
+          apkModal.classList.add("open");
+        });
+      });
+
+      if (closeApkModalBtn) closeApkModalBtn.addEventListener("click", closeApkModal);
+      if (cancelApkDownloadBtn) cancelApkDownloadBtn.addEventListener("click", closeApkModal);
+      if (confirmApkDownloadBtn) confirmApkDownloadBtn.addEventListener("click", closeApkModal);
+      if (apkModal) {
+        apkModal.addEventListener("click", (e) => {
+          if (e.target === apkModal) closeApkModal();
+        });
+      }
 
       // Privacy Policy Modal
       const modal = document.getElementById("privacyModal");
@@ -3650,8 +3725,45 @@
       'use strict';
       var SUPA_URL = 'https://zsicnozosylekooinzom.supabase.co';
       var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaWNub3pvc3lsZWtvb2luem9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3MTc5ODksImV4cCI6MjEwNTI5Mzk4OX0.Rz18VZeGMMpcvSAORz-x30v4YDSk8kxpZBM8nphZ-IQ';
-      var CACHE_KEY = 'nfl_website_live_cfg_v4';
-      var CACHE_TTL = 30000; // 30 seconds cache for fast live updates
+
+      // Shared 6-hour cache + duplicate call blocker to reduce Supabase egress
+      window._nflStatePromise = null;
+      window._nflStateMem = null;
+      window.getNflAppState = function () {
+        var FULL_KEY = 'nfl_full_state_v1';
+        var FULL_TTL = 6 * 60 * 60 * 1000; // 6 hours
+        if (Array.isArray(window._nflStateMem) && window._nflStateMem.length) {
+          return Promise.resolve(window._nflStateMem);
+        }
+        try {
+          var cached = JSON.parse(localStorage.getItem(FULL_KEY) || 'null');
+          if (cached && cached.ts && (Date.now() - cached.ts) < FULL_TTL && Array.isArray(cached.rows)) {
+            window._nflStateMem = cached.rows;
+            return Promise.resolve(cached.rows);
+          }
+        } catch (e) {}
+
+        if (window._nflStatePromise) return window._nflStatePromise;
+
+        window._nflStatePromise = fetch(SUPA_URL + '/rest/v1/nfl_app_state?id=in.(main,content)&select=id,payload', {
+          headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY }
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (rows) {
+            window._nflStatePromise = null;
+            if (Array.isArray(rows) && rows.length) {
+              window._nflStateMem = rows;
+              try { localStorage.setItem(FULL_KEY, JSON.stringify({ ts: Date.now(), rows: rows })); } catch (e) {}
+            }
+            return rows;
+          })
+          .catch(function () {
+            window._nflStatePromise = null;
+            return null;
+          });
+
+        return window._nflStatePromise;
+      };
 
       function esc(s) {
         return String(s || '').replace(/[&<>"']/g, function (c) {
@@ -3704,31 +3816,18 @@
       }
 
       function fetchLiveWebsiteCfg() {
-        try {
-          var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-          if (cached && cached.ts && (Date.now() - cached.ts) < CACHE_TTL) {
-            applyWebsiteConfig(cached.wc);
-            return;
-          }
-        } catch (e) {}
-
-        fetch(SUPA_URL + '/rest/v1/nfl_app_state?id=in.(main,content)&select=id,payload', {
-          headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY }
-        })
-          .then(function (r) { return r.ok ? r.json() : null; })
+        window.getNflAppState()
           .then(function (rows) {
             if (!Array.isArray(rows) || !rows.length) {
-              applyWebsiteConfig({}, '');
+              applyWebsiteConfig({});
               return;
             }
             var mainRow = rows.filter(function (x) { return x && x.id === 'main'; })[0];
             var contentRow = rows.filter(function (x) { return x && x.id === 'content'; })[0];
             var mp = (mainRow && mainRow.payload && typeof mainRow.payload === 'object') ? mainRow.payload : {};
             var cp = (contentRow && contentRow.payload && typeof contentRow.payload === 'object') ? contentRow.payload : {};
-            var p = Object.assign({}, mp, cp);
             var sc = Object.assign({}, mp.siteContent || {}, cp.siteContent || {});
             var wc = sc.websiteCfg || {};
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), wc: wc })); } catch (e) {}
             applyWebsiteConfig(wc);
           })
           .catch(function () { applyWebsiteConfig({}); });
@@ -3744,10 +3843,11 @@
     var EXAM = new Date('2027-04-10T00:00:00+05:30');
     function p2(n) { return n < 10 ? '0' + n : '' + n; }
     function tick() {
-      var el = document.getElementById('nflWebCd'); if (!el) return;
+      var els = document.querySelectorAll('.nfl-cd'); if (!els.length) return;
       var ms = Math.max(0, EXAM - new Date());
       var v = [[Math.floor(ms / 864e5), 'Days'], [p2(Math.floor(ms / 36e5) % 24), 'Hours'], [p2(Math.floor(ms / 6e4) % 60), 'Mins'], [p2(Math.floor(ms / 1e3) % 60), 'Secs']];
-      el.innerHTML = v.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+      var html = v.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+      els.forEach(function (el) { el.innerHTML = html; });
     }
     tick(); setInterval(tick, 1000);
 
@@ -4381,10 +4481,7 @@
       if (srch) srch.addEventListener('input', function () { SEARCH_Q = srch.value || ''; renderTestsGrid(); });
 
       function loadAdminTestsLive() {
-        fetch(SUPA_URL + '/rest/v1/nfl_app_state?id=in.(main,content)&select=id,payload', {
-          headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY }
-        })
-          .then(function (r) { return r.ok ? r.json() : null; })
+        window.getNflAppState()
           .then(function (rows) {
             if (!Array.isArray(rows) || !rows.length) { ALL_TESTS = []; renderTestsGrid(); return; }
             var mainRow = rows.filter(function (x) { return x && x.id === 'main'; })[0];
